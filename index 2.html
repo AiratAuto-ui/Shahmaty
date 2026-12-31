@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Шахматы со Слоном Савелием</title>
+<meta name="claude:search" content="Шахматная школа на русском: тренер-слон ведёт по ступеням от «не зевать фигуры» до эндшпиля, с уроками на доске, экзаменами, задачами на вилку, связку и мат, партиями с компьютером шести уровней и разбором ошибок. Бирюзовая страница с деревянной доской и рисованным слоном. Chess tutor game, chess trainer, chess puzzles, шахматный тренажёр.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e7480">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Unbounded:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0e7480,#08343b);--on:#f3fbfb;--soft:light-dark(#0a5f69,#0c444d);--card:light-dark(#ffffff,#12252a);--ink:light-dark(#12282d,#e9f3f3);--dim:light-dark(#51686d,#a3b9bc);--line:light-dark(#d5e2e3,#2a4349);--hot:#ff5a3c;--hotink:#2b0b04;--ok:light-dark(#137a43,#5fd392);--lt:#ffe7bf;--dk:#c8763a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--on);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Unbounded,Rubik,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button{font:500 16px/1.2 Rubik,system-ui,sans-serif;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.b{background:var(--soft);color:var(--on);border-radius:12px;padding:10px 14px}
+.b.hot{background:var(--hot);color:var(--hotink);font-weight:700}
+.b.w{background:var(--card);color:var(--ink)}
+.b:disabled{opacity:.45}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{max-width:1100px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(84px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+body.play #app{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);color:var(--dim);display:flex;justify-content:center;padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;max-width:150px;display:grid;justify-items:center;gap:2px;font-size:13px;padding:6px 0}
+nav svg{width:26px;height:26px}
+nav [aria-current]{color:var(--ink);font-weight:700}
+nav [aria-current] svg{background:var(--hot);border-radius:8px}
+body.play nav{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,38%);align-items:end;gap:8px;margin-bottom:16px}
+.hero h1{font-size:clamp(25px,7vw,48px)}
+.hero p{margin:10px 0 14px;max-width:34em}
+.hero .el{width:100%;max-height:300px;display:block}
+.day{background:var(--soft);border-radius:16px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:18px}
+.day b{width:100%}
+.day span.y{text-decoration:line-through;opacity:.8}
+.st{background:var(--card);color:var(--ink);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.st>button{width:100%;display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:12px 14px}
+.st .bd{width:54px;height:54px;border-radius:14px;background:var(--lt);padding:4px}
+.st.no .bd{filter:grayscale(1);opacity:.55}
+.st.got .bd{background:var(--hot)}
+.st b{display:block;font-size:18px}
+.st small,.note{color:var(--dim);font-size:14px;font-weight:400}
+.ls{display:grid;border-top:1px solid var(--line)}
+.ls button{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:8px 16px;border-bottom:1px solid var(--line)}
+.ls button:last-child{border:0}
+.ls button:disabled{opacity:.5;cursor:default}
+.ls i{width:24px;height:24px;border-radius:50%;border:2px solid var(--dim);display:grid;place-items:center;font:700 14px/1 Rubik,sans-serif}
+.ls i.y{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.ls .ex{font-weight:700}
+.lnk{color:var(--on);text-decoration:underline;padding:8px 0}
+.top{display:flex;align-items:center;gap:8px;min-height:48px;margin-bottom:6px}
+.top h2{font:700 17px/1.2 Rubik,sans-serif;flex:1}
+.ib{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+.ib svg{width:22px;height:22px}
+.dots{display:flex;gap:4px;margin:0 0 8px}
+.dots i{flex:1;height:6px;border-radius:3px;background:var(--soft)}
+.dots i.y{background:var(--hot)}.dots i.c{background:var(--on)}.dots i.n{background:#7c1d0d}
+.tbl{display:grid;gap:12px}
+@media(min-width:820px){.tbl{grid-template-columns:minmax(0,min(560px,100dvh - 110px)) minmax(280px,1fr);gap:28px;align-items:start}}
+.bw{width:100%;max-width:min(560px,calc(100dvh - 190px));margin:0 auto}
+@media(max-width:819px){.bw{max-width:min(100%,560px,max(300px,calc(100dvh - 250px)))}}
+.board{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:conic-gradient(var(--dk) 25%,var(--lt) 0 50%,var(--dk) 0 75%,var(--lt) 0) 0 0/25% 25%;box-shadow:0 0 0 6px #5a2e14}
+.board>*{position:absolute}
+.pc{width:12.5%;height:12.5%;left:0;top:0;transition:transform .18s ease-out;pointer-events:none;z-index:2;will-change:transform}
+.pc.drag{transition:none;z-index:4}
+.pc svg{width:100%;height:100%;display:block}
+.mk,.co{position:absolute}
+.mk{width:12.5%;height:12.5%;pointer-events:none}
+.mk.last{background:#f7e04a88}.mk.sel{background:#29b6a6aa}.mk.mrk{box-shadow:inset 0 0 0 4px #12949f;background:#12949f44}.mk.bad{box-shadow:inset 0 0 0 4px #d92d12;background:#ff3c1e55}
+.mk.dot::after{content:"";position:absolute;inset:35%;border-radius:50%;background:#0b4c55aa}
+.mk.cap::after{content:"";position:absolute;inset:5%;border-radius:50%;border:4px solid #0b4c55aa}
+.mk.dot,.mk.cap{z-index:3}
+.co{font:500 13px/1 Rubik,system-ui,sans-serif;color:#5a2e14;pointer-events:none;z-index:1}
+.co.d{color:var(--lt)}
+.arr{inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.pl{display:flex;align-items:center;gap:8px;min-height:34px;font-weight:500;padding:6px 2px;max-width:560px;margin:0 auto}
+.pl span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl time{background:var(--soft);border-radius:8px;padding:4px 10px;font-weight:700;font-variant-numeric:tabular-nums}
+.pl.on time{background:var(--hot);color:var(--hotink)}
+.pl .eat{display:flex;flex:none}.pl .eat svg{width:19px;height:19px;margin-left:-6px}
+.coach{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px;align-items:end;min-height:96px}
+.coach .el{width:76px;margin-left:-4px}
+.say{background:var(--card);color:var(--ink);border-radius:16px 16px 16px 4px;padding:12px 14px;align-self:stretch;overflow-wrap:break-word}
+.say b{color:var(--ink)}
+.say.good{box-shadow:inset 0 0 0 3px var(--ok)}.say.bad{box-shadow:inset 0 0 0 3px var(--hot)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btns .b{flex:1 1 auto}
+.hist{display:flex;gap:4px 10px;flex-wrap:wrap;margin-top:12px;font-size:14px;max-height:110px;overflow:auto;font-variant-numeric:tabular-nums}
+.card{background:var(--card);color:var(--ink);border-radius:18px;padding:16px;margin-bottom:12px}
+.card h2{font-size:19px;margin-bottom:8px}
+.card p{margin:0 0 12px}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.lv button{border-radius:14px;border:2px solid var(--line);padding:8px 4px;display:grid;justify-items:center;gap:2px;font-size:14px}
+.lv svg{width:42px;height:42px}
+.lv [aria-pressed=true]{border-color:var(--hot);background:#ff5a3c26;font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.seg button{flex:1 1 auto;border-radius:12px;border:2px solid var(--line);padding:8px 12px}
+.seg [aria-pressed=true]{border-color:var(--hot);background:#ff5a3c26;font-weight:700}
+.card .b{background:var(--bg);color:var(--on)}.card .b.hot{background:var(--hot);color:var(--hotink)}
+.full{width:100%}
+.th{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.th button{background:var(--card);color:var(--ink);border-radius:14px;padding:12px;text-align:left}
+.th small{display:block;color:var(--dim);font-size:14px;font-weight:400;margin-top:3px}
+input{font:700 24px/1 Rubik,sans-serif;letter-spacing:4px;text-align:center;width:100%;height:52px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.code{font:700 42px/1 Unbounded,Rubik,sans-serif;letter-spacing:6px;text-align:center;margin:12px 0}
+.ov{position:fixed;inset:0;background:#04181cbb;display:grid;place-items:center;z-index:20;padding:16px}
+.ov>div{background:var(--card);color:var(--ink);border-radius:20px;padding:18px;max-width:380px;width:100%}
+.ov h2{font-size:21px;margin-bottom:8px}
+.ov .pr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ov .pr button{background:var(--lt);border-radius:12px;padding:4px}
+.ov .btns .b:not(.hot){background:var(--bg);color:var(--on)}
+@keyframes hop{0%,100%{transform:none}40%{transform:translateY(-8px)}}
+.hop .el{animation:hop .5s 2}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<main id="app"><p>Савелий расставляет фигуры…</p></main>
+<nav id="nav" aria-label="Разделы"></nav>
+<script id="core">
+/* Шахматное ядро: правила, компьютер-соперник, поиск приёмов. Работает и на странице, и в Worker, и на сервере. */
+var Chess = (function () {
+  var P = 1, N = 2, B = 3, R = 4, Q = 5, K = 6;
+  var VAL = [0, 100, 320, 330, 500, 900, 0];
+  var CH = 'PNBRQK';
+  var ND = [31, 33, 14, 18, -31, -33, -14, -18], BD = [15, 17, -15, -17], RD = [1, -1, 16, -16], KD = [1, -1, 16, -16, 15, 17, -15, -17];
+  function sq(s) { return (s.charCodeAt(1) - 49) * 16 + s.charCodeAt(0) - 97; }
+  function nm(i) { return String.fromCharCode(97 + (i & 7)) + String.fromCharCode(49 + (i >> 4)); }
+
+  // Zobrist
+  var seed = 1234567;
+  function rnd() { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return seed | 0; }
+  var Z1 = [], Z2 = [];
+  for (var p = 0; p < 13; p++) { Z1.push(new Int32Array(128)); Z2.push(new Int32Array(128)); for (var s = 0; s < 128; s++) { Z1[p][s] = rnd(); Z2[p][s] = rnd(); } }
+  var ZT = [rnd(), rnd()], ZC1 = [], ZC2 = [], ZE1 = [], ZE2 = [];
+  for (p = 0; p < 16; p++) { ZC1.push(rnd()); ZC2.push(rnd()); }
+  for (p = 0; p < 9; p++) { ZE1.push(rnd()); ZE2.push(rnd()); }
+
+  // Таблицы полей (со стороны белых, a8 первая)
+  var T = {
+    1: [0,0,0,0,0,0,0,0, 50,50,50,50,50,50,50,50, 10,10,20,30,30,20,10,10, 5,5,10,25,25,10,5,5, 0,0,0,20,20,0,0,0, 5,-5,-10,0,0,-10,-5,5, 5,10,10,-22,-22,10,10,5, 0,0,0,0,0,0,0,0],
+    2: [-50,-40,-30,-30,-30,-30,-40,-50, -40,-20,0,0,0,0,-20,-40, -30,0,10,15,15,10,0,-30, -30,5,15,20,20,15,5,-30, -30,0,15,20,20,15,0,-30, -30,5,10,15,15,10,5,-30, -40,-20,0,5,5,0,-20,-40, -50,-40,-30,-30,-30,-30,-40,-50],
+    3: [-20,-10,-10,-10,-10,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,10,10,5,0,-10, -10,5,5,10,10,5,5,-10, -10,0,10,10,10,10,0,-10, -10,10,10,10,10,10,10,-10, -10,5,0,0,0,0,5,-10, -20,-10,-10,-10,-10,-10,-10,-20],
+    4: [0,0,0,0,0,0,0,0, 5,10,10,10,10,10,10,5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, 0,0,0,5,5,0,0,0],
+    5: [-20,-10,-10,-5,-5,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,5,5,5,0,-10, -5,0,5,5,5,5,0,-5, 0,0,5,5,5,5,0,-5, -10,5,5,5,5,5,0,-10, -10,0,5,0,0,0,0,-10, -20,-10,-10,-5,-5,-10,-10,-20],
+    6: [-30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -20,-30,-30,-40,-40,-30,-30,-20, -10,-20,-20,-20,-20,-20,-20,-10, 20,20,0,0,0,0,20,20, 20,30,10,0,0,10,30,20],
+    7: [-50,-40,-30,-20,-20,-30,-40,-50, -30,-20,-10,0,0,-10,-20,-30, -30,-10,20,30,30,20,-10,-30, -30,-10,30,40,40,30,-10,-30, -30,-10,30,40,40,30,-10,-30, -30,-10,20,30,30,20,-10,-30, -30,-30,0,0,0,0,-30,-30, -50,-30,-30,-30,-30,-30,-30,-50]
+  };
+  var W = {}, BL = {};
+  for (var t in T) { W[t] = new Int16Array(128); BL[t] = new Int16Array(128); for (var r = 0; r < 8; r++) for (var f = 0; f < 8; f++) { W[t][r * 16 + f] = T[t][(7 - r) * 8 + f]; BL[t][r * 16 + f] = T[t][r * 8 + f]; } }
+  var START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+
+  function Game(fen) { this.load(fen || START); }
+  var G = Game.prototype;
+  G.load = function (fen) {
+    var a = fen.trim().split(/\s+/), b = this.b = new Int8Array(128), r = 7, f = 0;
+    this.k = { 1: -1, '-1': -1 };
+    for (var i = 0; i < a[0].length; i++) {
+      var c = a[0][i];
+      if (c === '/') { r--; f = 0; } else if (c > '0' && c < '9') f += +c;
+      else { var t = CH.indexOf(c.toUpperCase()) + 1, s = c === c.toUpperCase() ? 1 : -1, q = r * 16 + f; b[q] = t * s; if (t === K) this.k[s] = q; f++; }
+    }
+    this.t = a[1] === 'b' ? -1 : 1;
+    var cs = a[2] || '-';
+    this.c = (cs.indexOf('K') >= 0 ? 1 : 0) | (cs.indexOf('Q') >= 0 ? 2 : 0) | (cs.indexOf('k') >= 0 ? 4 : 0) | (cs.indexOf('q') >= 0 ? 8 : 0);
+    this.e = a[3] && a[3] !== '-' ? sq(a[3]) : -1;
+    this.h = +(a[4] || 0); this.n = +(a[5] || 1);
+    this.st = []; this.rehash(); this.keys = [this.key()];
+    return this;
+  };
+  G.rehash = function () {
+    var x = 0, y = 0;
+    for (var i = 0; i < 128; i++) if (!(i & 0x88) && this.b[i]) { x ^= Z1[this.b[i] + 6][i]; y ^= Z2[this.b[i] + 6][i]; }
+    if (this.t < 0) { x ^= ZT[0]; y ^= ZT[1]; }
+    x ^= ZC1[this.c]; y ^= ZC2[this.c];
+    var e = this.e < 0 ? 8 : this.e & 7; x ^= ZE1[e]; y ^= ZE2[e];
+    this.h1 = x; this.h2 = y;
+  };
+  G.key = function () { return (this.h1 >>> 0) * 1048576 + (this.h2 >>> 12); };
+  G.fen = function () {
+    var o = '';
+    for (var r = 7; r >= 0; r--) { var n = 0; for (var f = 0; f < 8; f++) { var v = this.b[r * 16 + f]; if (!v) n++; else { if (n) o += n; n = 0; var c = CH[Math.abs(v) - 1]; o += v > 0 ? c : c.toLowerCase(); } } if (n) o += n; if (r) o += '/'; }
+    var c2 = (this.c & 1 ? 'K' : '') + (this.c & 2 ? 'Q' : '') + (this.c & 4 ? 'k' : '') + (this.c & 8 ? 'q' : '');
+    return o + ' ' + (this.t > 0 ? 'w' : 'b') + ' ' + (c2 || '-') + ' ' + (this.e < 0 ? '-' : nm(this.e)) + ' ' + this.h + ' ' + this.n;
+  };
+  G.att = function (q, by) { // бьёт ли сторона by поле q
+    var b = this.b, i, d, x, v;
+    if (by > 0) { if ((!((q - 15) & 0x88) && b[q - 15] === P) || (!((q - 17) & 0x88) && b[q - 17] === P)) return true; }
+    else if ((!((q + 15) & 0x88) && b[q + 15] === -P) || (!((q + 17) & 0x88) && b[q + 17] === -P)) return true;
+    for (i = 0; i < 8; i++) { x = q + ND[i]; if (!(x & 0x88) && b[x] === N * by) return true; x = q + KD[i]; if (!(x & 0x88) && b[x] === K * by) return true; }
+    for (i = 0; i < 4; i++) { d = BD[i]; x = q + d; while (!(x & 0x88)) { v = b[x]; if (v) { if (v === B * by || v === Q * by) return true; break; } x += d; } }
+    for (i = 0; i < 4; i++) { d = RD[i]; x = q + d; while (!(x & 0x88)) { v = b[x]; if (v) { if (v === R * by || v === Q * by) return true; break; } x += d; } }
+    return false;
+  };
+  G.check = function (s) { s = s || this.t; return this.k[s] >= 0 && this.att(this.k[s], -s); };
+  // ход = from | to<<7 | promo<<14
+  G.gen = function (caps) {
+    var b = this.b, t = this.t, m = [], q, v, a, i, x, d, up = 16 * t;
+    function pawn(f, to) { var r = to >> 4; if (r === 0 || r === 7) { m.push(f | to << 7 | Q << 14); if (!caps) m.push(f | to << 7 | N << 14, f | to << 7 | R << 14, f | to << 7 | B << 14); } else m.push(f | to << 7); }
+    for (q = 0; q < 120; q++) {
+      if (q & 0x88) { q += 7; continue; }
+      v = b[q] * t; if (v <= 0) continue;
+      if (v === P) {
+        x = q + up;
+        if (!b[x] && !(x & 0x88)) { var last = (x >> 4) === 0 || (x >> 4) === 7; if (!caps || last) pawn(q, x); if (!caps && (q >> 4) === (t > 0 ? 1 : 6) && !b[x + up]) m.push(q | (x + up) << 7); }
+        for (i = -1; i < 2; i += 2) { x = q + up + i; if (x & 0x88) continue; if (b[x] * t < 0 || (x === this.e && !b[x])) pawn(q, x); }
+      } else if (v === N || v === K) {
+        a = v === N ? ND : KD;
+        for (i = 0; i < 8; i++) { x = q + a[i]; if (x & 0x88) continue; if (b[x] ? b[x] * t < 0 : !caps) m.push(q | x << 7); }
+        if (v === K && !caps) {
+          var h = t > 0 ? 0 : 112, kc = t > 0 ? 1 : 4, qc = t > 0 ? 2 : 8;
+          if (q === h + 4 && (this.c & (kc | qc)) && !this.att(q, -t)) {
+            if ((this.c & kc) && !b[h + 5] && !b[h + 6] && b[h + 7] === R * t && !this.att(h + 5, -t) && !this.att(h + 6, -t)) m.push(q | (h + 6) << 7);
+            if ((this.c & qc) && !b[h + 3] && !b[h + 2] && !b[h + 1] && b[h] === R * t && !this.att(h + 3, -t) && !this.att(h + 2, -t)) m.push(q | (h + 2) << 7);
+          }
+        }
+      } else {
+        a = v === B ? BD : v === R ? RD : KD;
+        for (i = 0; i < a.length; i++) { d = a[i]; x = q + d; while (!(x & 0x88)) { if (b[x]) { if (b[x] * t < 0) m.push(q | x << 7); break; } if (!caps) m.push(q | x << 7); x += d; } }
+      }
+    }
+    return m;
+  };
+  var CM = new Uint8Array(128).fill(15); CM[0] = 13; CM[4] = 12; CM[7] = 14; CM[112] = 7; CM[116] = 3; CM[119] = 11;
+  G.put = function (q, v) { var o = this.b[q]; if (o) { this.h1 ^= Z1[o + 6][q]; this.h2 ^= Z2[o + 6][q]; } this.b[q] = v; if (v) { this.h1 ^= Z1[v + 6][q]; this.h2 ^= Z2[v + 6][q]; } };
+  G.make = function (m) { // false — если король остаётся под шахом (ход уже отменён)
+    var f = m & 127, x = m >> 7 & 127, pr = m >> 14, t = this.t, v = this.b[f], a = Math.abs(v), cp = this.b[x], cq = x;
+    if (a === P && x === this.e && !cp && (x & 7) !== (f & 7)) { cq = x - 16 * t; cp = this.b[cq]; }
+    this.st.push([m, v, cp, cq, this.c, this.e, this.h, this.h1, this.h2, this.n]);
+    this.h1 ^= ZC1[this.c] ^ ZE1[this.e < 0 ? 8 : this.e & 7]; this.h2 ^= ZC2[this.c] ^ ZE2[this.e < 0 ? 8 : this.e & 7];
+    if (cp) this.put(cq, 0);
+    this.put(f, 0); this.put(x, pr ? pr * t : v);
+    if (a === K) { this.k[t] = x; if (x - f === 2) { this.put(x + 1, 0); this.put(x - 1, R * t); } else if (f - x === 2) { this.put(x - 2, 0); this.put(x + 1, R * t); } }
+    this.c &= CM[f] & CM[x];
+    this.e = -1;
+    if (a === P && Math.abs(x - f) === 32) { if ((!((x + 1) & 0x88) && this.b[x + 1] === -v) || (!((x - 1) & 0x88) && this.b[x - 1] === -v)) this.e = (f + x) >> 1; }
+    this.h = a === P || cp ? 0 : this.h + 1; if (t < 0) this.n++;
+    this.t = -t;
+    this.h1 ^= ZT[0] ^ ZC1[this.c] ^ ZE1[this.e < 0 ? 8 : this.e & 7]; this.h2 ^= ZT[1] ^ ZC2[this.c] ^ ZE2[this.e < 0 ? 8 : this.e & 7];
+    if (this.k[t] >= 0 && this.att(this.k[t], -t)) { this.undo(true); return false; }
+    this.keys.push(this.key());
+    return true;
+  };
+  G.undo = function (raw) {
+    var s = this.st.pop(); if (!s) return null;
+    if (!raw) this.keys.pop();
+    var m = s[0], f = m & 127, x = m >> 7 & 127, t = -this.t, b = this.b;
+    b[x] = 0; b[f] = s[1]; if (s[2]) b[s[3]] = s[2];
+    if (Math.abs(s[1]) === K) { this.k[t] = f; if (x - f === 2) { b[x + 1] = R * t; b[x - 1] = 0; } else if (f - x === 2) { b[x - 2] = R * t; b[x + 1] = 0; } }
+    this.t = t; this.c = s[4]; this.e = s[5]; this.h = s[6]; this.h1 = s[7]; this.h2 = s[8]; this.n = s[9];
+    return m;
+  };
+  G.nul = function () { this.st.push([0, 0, 0, 0, this.c, this.e, this.h, this.h1, this.h2, this.n]); var e = this.e < 0 ? 8 : this.e & 7; this.h1 ^= ZE1[e] ^ ZE1[8] ^ ZT[0]; this.h2 ^= ZE2[e] ^ ZE2[8] ^ ZT[1]; this.e = -1; this.t = -this.t; this.h++; this.keys.push(this.key()); };
+  G.unnul = function () { var s = this.st.pop(); this.keys.pop(); this.t = -this.t; this.e = s[5]; this.h = s[6]; this.h1 = s[7]; this.h2 = s[8]; };
+  G.legal = function () { var o = [], m = this.gen(), i; for (i = 0; i < m.length; i++) if (this.make(m[i])) { this.undo(); o.push(m[i]); } return o; };
+  function uci(m) { return nm(m & 127) + nm(m >> 7 & 127) + (m >> 14 ? 'pnbrqk'[(m >> 14) - 1] : ''); }
+  G.find = function (u) { var l = this.legal(), i; for (i = 0; i < l.length; i++) if (uci(l[i]) === u) return l[i]; if (u.length === 4) return this.find4(u, l); return 0; };
+  G.find4 = function (u, l) { for (var i = 0; i < l.length; i++) if (uci(l[i]) === u + 'q') return l[i]; return 0; };
+  G.play = function (u) { var m = this.find(u); if (!m) return null; var s = this.san(m); this.make(m); return { uci: uci(m), san: s, m: m }; };
+  var RU = { 2: 'К', 3: 'С', 4: 'Л', 5: 'Ф', 6: 'Кр' };
+  G.san = function (m) { // русская запись хода
+    var f = m & 127, x = m >> 7 & 127, a = Math.abs(this.b[f]), cap = this.b[x] || (a === P && (f & 7) !== (x & 7)), o = '';
+    if (a === K && Math.abs(x - f) === 2) o = x > f ? '0-0' : '0-0-0';
+    else if (a === P) o = (cap ? nm(f)[0] + ':' : '') + nm(x) + (m >> 14 ? RU[m >> 14] : '');
+    else {
+      var same = this.legal().filter(function (z) { return (z >> 7 & 127) === x && (z & 127) !== f && Math.abs(this.b[z & 127]) === a; }, this), d = '';
+      if (same.length) { if (!same.some(function (z) { return (z & 7) === (f & 7); })) d = nm(f)[0]; else if (!same.some(function (z) { return ((z & 127) >> 4) === (f >> 4); })) d = nm(f)[1]; else d = nm(f); }
+      o = RU[a] + d + (cap ? ':' : '') + nm(x);
+    }
+    this.make(m); if (this.check()) o += this.legal().length ? '+' : '#'; this.undo();
+    return o;
+  };
+  G.reps = function () { var k = this.key(), n = 0; for (var i = 0; i < this.keys.length; i++) if (this.keys[i] === k) n++; return n; };
+  G.weak = function () { // не хватает фигур для мата
+    var n = 0, bs = [], i, a; for (i = 0; i < 128; i++) if (!(i & 0x88) && this.b[i]) { a = Math.abs(this.b[i]); if (a === K) continue; if (a === P || a === R || a === Q) return false; n++; if (a === B) bs.push(((i >> 4) + i) & 1); }
+    return n < 2 || (bs.length === n && bs.every(function (c) { return c === bs[0]; }));
+  };
+  G.over = function () { // null | {r:'mate'|'stale'|'rep'|'fifty'|'weak', w:1|-1|0}
+    if (!this.legal().length) return this.check() ? { r: 'mate', w: -this.t } : { r: 'stale', w: 0 };
+    if (this.weak()) return { r: 'weak', w: 0 }; if (this.h >= 100) return { r: 'fifty', w: 0 }; if (this.reps() >= 3) return { r: 'rep', w: 0 };
+    return null;
+  };
+
+  // ---------- Оценка ----------
+  G.eval = function () {
+    var b = this.b, mg = 0, ph = 0, km = 0, ke = 0, i, v, a, s, tb, wb = 0, bb = 0, mw = 0, mb = 0, pf = [[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0]], wp = [], bp = [], rk = [], sc;
+    for (i = 0; i < 120; i++) {
+      if (i & 0x88) { i += 7; continue; } v = b[i]; if (!v) continue; s = v > 0 ? 1 : -1; a = v * s; tb = s > 0 ? W : BL;
+      if (a === K) { km += s * tb[6][i]; ke += s * tb[7][i]; continue; }
+      mg += s * (VAL[a] + tb[a][i]);
+      if (a === P) { if (s > 0) { wp.push(i); pf[0][(i & 7) + 1]++; } else { bp.push(i); pf[1][(i & 7) + 1]++; } }
+      else { ph += a === Q ? 4 : a === R ? 2 : 1; if (s > 0) mw += VAL[a]; else mb += VAL[a]; if (a === B) { if (s > 0) wb++; else bb++; } if (a === R) rk.push(i);
+        if (a === B || a === R) { var d = a === B ? BD : RD, c = 0, j, x; for (j = 0; j < 4; j++) { x = i + d[j]; while (!(x & 0x88) && !b[x]) { c++; x += d[j]; } } mg += s * (c - 6) * (a === B ? 4 : 2); } }
+    }
+    if (wb > 1) mg += 30; if (bb > 1) mg -= 30;
+    if (ph > 24) ph = 24;
+    var eg = 24 - ph;
+    function pawns(l, s, own, opp, ol) { var o = 0; for (var i = 0; i < l.length; i++) { var q = l[i], f = (q & 7) + 1, r = s > 0 ? q >> 4 : 7 - (q >> 4), pas = true, j; if (own[f] > 1) o -= 10; if (!own[f - 1] && !own[f + 1]) o -= 12; for (j = 0; j < ol.length; j++) { var g = (ol[j] & 7) + 1; if (Math.abs(g - f) < 2 && (ol[j] >> 4) * s > (q >> 4) * s) { pas = false; break; } } if (pas) o += [0, 5, 10, 22, 40, 70, 115, 0][r] * (0.5 + eg / 24); } return o; }
+    mg += pawns(wp, 1, pf[0], pf[1], bp) - pawns(bp, -1, pf[1], pf[0], wp);
+    for (i = 0; i < rk.length; i++) { s = b[rk[i]] > 0 ? 1 : -1; var fl = (rk[i] & 7) + 1; if (!pf[s > 0 ? 0 : 1][fl]) mg += s * (pf[s > 0 ? 1 : 0][fl] ? 10 : 20); }
+    if (ph > 6) for (s = 1; s > -2; s -= 2) { var k = this.k[s]; if (k >= 0) { var sh = 0; for (i = -1; i < 2; i++) { var z = k + 16 * s + i; if (!(z & 0x88) && b[z] === s) sh++; } km += s * sh * 9; } }
+    sc = mg + (km * ph + ke * eg) / 24;
+    // Загоняем одинокого короля на край
+    if (ph < 9 && this.k[1] >= 0 && this.k[-1] >= 0) { s = mw - mb > 350 && !bp.length ? 1 : mb - mw > 350 && !wp.length ? -1 : 0; if (s) { var l = this.k[-s], e = Math.max(3 - (l & 7), (l & 7) - 4) + Math.max(3 - (l >> 4), (l >> 4) - 4), ds = Math.abs((l & 7) - (this.k[s] & 7)) + Math.abs((l >> 4) - (this.k[s] >> 4)); sc += s * (e * 14 + (14 - ds) * 6); } }
+    return Math.round(sc * this.t) + 8;
+  };
+
+  // ---------- Поиск ----------
+  var TTN = 1 << 18, ttk = new Float64Array(TTN), ttm = new Int32Array(TTN), tts = new Int16Array(TTN), ttd = new Int8Array(TTN), ttf = new Int8Array(TTN);
+  var MATE = 30000, nodes, stop, tEnd, kil, hist, ply;
+  function now() { return Date.now(); }
+  function order(g, m, tm) {
+    var b = g.b, s = new Array(m.length), i, k = kil[ply] || [0, 0];
+    for (i = 0; i < m.length; i++) { var z = m[i], c = Math.abs(b[z >> 7 & 127]), a = Math.abs(b[z & 127]); s[i] = z === tm ? 1e9 : c ? 1e7 + VAL[c] * 10 - VAL[a] : z >> 14 ? 9e6 + (z >> 14) : z === k[0] ? 8e6 : z === k[1] ? 7e6 : hist[(z & 127) * 128 + (z >> 7 & 127)]; }
+    return s;
+  }
+  function pick(m, s, i) { var b = i, j; for (j = i + 1; j < m.length; j++) if (s[j] > s[b]) b = j; if (b !== i) { j = m[i]; m[i] = m[b]; m[b] = j; j = s[i]; s[i] = s[b]; s[b] = j; } return m[i]; }
+  function qs(g, al, be) {
+    if ((++nodes & 1023) === 0 && now() > tEnd) stop = true; if (stop) return 0;
+    var e = g.eval(); if (e >= be || ply > 40) return e; if (e > al) al = e;
+    var m = g.gen(true), s = order(g, m, 0), i, v;
+    for (i = 0; i < m.length; i++) {
+      var z = pick(m, s, i), c = Math.abs(g.b[z >> 7 & 127]) || P; if (!(z >> 14) && e + VAL[c] + 200 < al) continue;
+      if (!g.make(z)) continue; ply++; v = -qs(g, -be, -al); ply--; g.undo(); if (stop) return 0;
+      if (v >= be) return v; if (v > al) al = v;
+    }
+    return al;
+  }
+  function ab(g, d, al, be, nul) {
+    if (ply && (g.h >= 100 || g.weak())) return 0;
+    if (ply) { var ky = g.keys, l = ky.length - 1, i0 = Math.max(0, l - g.h); for (var r = l - 2; r >= i0; r -= 2) if (ky[r] === ky[l]) return 0; }
+    var chk = g.check(); if (chk) d++;
+    if (d <= 0) return qs(g, al, be);
+    if ((++nodes & 1023) === 0 && now() > tEnd) stop = true; if (stop) return 0;
+    var k = g.key(), ix = (g.h1 >>> 0) & (TTN - 1), tm = 0, a0 = al;
+    if (ttk[ix] === k) { tm = ttm[ix]; if (ply && ttd[ix] >= d) { var ts = tts[ix]; if (ts > 29000) ts -= ply; else if (ts < -29000) ts += ply; if (ttf[ix] === 0 || (ttf[ix] === 1 && ts >= be) || (ttf[ix] === 2 && ts <= al)) return ts; } }
+    var v, i, n = 0, best = -MATE, bm = 0;
+    if (nul && !chk && d >= 3 && ply && be < 29000) { var big = false; for (i = 0; i < 120; i++) { if (i & 0x88) { i += 7; continue; } var x = g.b[i] * g.t; if (x > 1 && x < 6) { big = true; break; } } if (big && g.eval() >= be) { g.nul(); ply++; v = -ab(g, d - 3, -be, -be + 1, false); ply--; g.unnul(); if (stop) return 0; if (v >= be) return be; } }
+    var m = g.gen(), s = order(g, m, tm);
+    for (i = 0; i < m.length; i++) {
+      var z = pick(m, s, i), quiet = !g.b[z >> 7 & 127] && !(z >> 14); if (!g.make(z)) continue; n++; ply++;
+      if (n === 1) v = -ab(g, d - 1, -be, -al, true);
+      else { var rd = quiet && d >= 3 && n > 4 && !chk && !g.check() ? (n > 12 ? 2 : 1) : 0; v = -ab(g, d - 1 - rd, -al - 1, -al, true); if (v > al && (rd || v < be)) v = -ab(g, d - 1, -be, -al, true); }
+      ply--; g.undo(); if (stop) return 0;
+      if (v > best) { best = v; bm = z; } if (v > al) al = v;
+      if (al >= be) { if (quiet) { var kk = kil[ply] || (kil[ply] = [0, 0]); if (kk[0] !== z) { kk[1] = kk[0]; kk[0] = z; } hist[(z & 127) * 128 + (z >> 7 & 127)] += d * d; } break; }
+    }
+    if (!n) return chk ? -MATE + ply : 0;
+    ttk[ix] = k; ttm[ix] = bm; ttd[ix] = d; ttf[ix] = best >= be ? 1 : best <= a0 ? 2 : 0; tts[ix] = best > 29000 ? best + ply : best < -29000 ? best - ply : best;
+    return best;
+  }
+  function pv(g, m, n) { var o = [uci(m)], c = 1; g.make(m); while (c < n) { var ix = (g.h1 >>> 0) & (TTN - 1); if (ttk[ix] !== g.key() || !ttm[ix] || g.over()) break; var z = ttm[ix], ok = g.legal().indexOf(z) >= 0; if (!ok || !g.make(z)) break; o.push(uci(z)); c++; } while (c--) g.undo(); return o; }
+  // opts: depth, time, multi. Возвращает [{uci, score, pv}] от лучшего к худшему
+  function analyze(g, o) {
+    o = o || {}; var L = g.legal(), mul = Math.min(o.multi || 1, L.length), D = o.depth || 30, res = [], d, i;
+    if (!L.length) return [];
+    nodes = 0; stop = false; tEnd = now() + (o.time || 60000); kil = []; hist = new Float64Array(16384); ply = 0;
+    var ord = L.slice();
+    for (d = 1; d <= D; d++) {
+      var cur = [];
+      for (var k = 0; k < mul; k++) {
+        var al = -MATE, bm = 0, first = true;
+        for (i = 0; i < ord.length; i++) {
+          var z = ord[i]; if (cur.some(function (c) { return c.m === z; })) continue;
+          g.make(z); ply = 1; var v;
+          if (first) v = -ab(g, d - 1, -MATE, -al, true); else { v = -ab(g, d - 1, -al - 1, -al, true); if (v > al && !stop) v = -ab(g, d - 1, -MATE, -al, true); }
+          ply = 0; g.undo(); if (stop) break; first = false;
+          if (v > al || !bm) { al = v; bm = z; }
+        }
+        if (stop) break; cur.push({ m: bm, uci: uci(bm), score: al, depth: d, pv: pv(g, bm, Math.min(d, 6)) });
+      }
+      if (stop && res.length) break;
+      cur.sort(function (a, b) { return b.score - a.score; });
+      if (cur.length) { res = cur; var top = cur.map(function (c) { return c.m; }); ord = top.concat(ord.filter(function (z) { return top.indexOf(z) < 0; })); }
+      if (stop) break; if (mul === 1 && res[0] && Math.abs(res[0].score) > MATE - 100 && MATE - Math.abs(res[0].score) <= d) break; if (L.length === 1 && d > 4) break;
+    }
+    if (!res.length) res = [{ m: ord[0], uci: uci(ord[0]), score: 0, depth: 0, pv: [uci(ord[0])] }];
+    return res;
+  }
+  // Соперники по силе 1..6
+  var LV = [null, { d: 1, n: 260 }, { d: 2, n: 130 }, { d: 2, n: 55 }, { d: 3, n: 25 }, { d: 5, t: 900, n: 0 }, { d: 30, t: 2200, n: 0 }];
+  function bot(g, lv) {
+    var c = LV[lv];
+    if (!c.n) return analyze(g, { depth: c.d, time: c.t })[0].uci;
+    var a = analyze(g, { depth: c.d, time: 2500, multi: 40 }), b = null, bs = -1e9;
+    a.forEach(function (x) { var s = x.score + (Math.random() + Math.random() - 1) * c.n; if (x.score > 29990 && lv > 1) s = 1e6; if (s > bs) { bs = s; b = x; } });
+    return b.uci;
+  }
+
+  // ---------- Объяснения ----------
+  function see(g, m) { // чистая прибыль размена на поле
+    var x = m >> 7 & 127, c = Math.abs(g.b[x]) || ((Math.abs(g.b[m & 127]) === P && (m & 7) !== (x & 7)) ? P : 0), gain = VAL[c]; if (!g.make(m)) return -9999;
+    if (m >> 14) gain += VAL[m >> 14] - 100;
+    var best = 0, l = g.legal(), lo = 0, lv = 99, i;
+    for (i = 0; i < l.length; i++) if ((l[i] >> 7 & 127) === x && (!(l[i] >> 14) || l[i] >> 14 === Q)) { var a = Math.abs(g.b[l[i] & 127]); if (a < lv) { lv = a; lo = l[i]; } }
+    if (lo) best = Math.max(0, see(g, lo)); g.undo(); return gain - best;
+  }
+  function hanging(g, side) { // фигуры стороны side, которые соперник может выгодно забрать
+    var h = new Game(g.fen()); if (h.t === side) { if (h.check()) return []; h.nul(); }
+    var o = {}; h.legal().forEach(function (m) { var x = m >> 7 & 127; if (h.b[x] * side > 0) { var s = see(h, m); if (s > 60 && (!o[x] || o[x].gain < s)) o[x] = { sq: nm(x), p: Math.abs(h.b[x]), gain: s, by: uci(m) }; } });
+    return Object.keys(o).map(function (k) { return o[k]; }).sort(function (a, b) { return b.gain - a.gain; });
+  }
+  function targets(g, q) { // что бьёт фигура на q
+    var v = g.b[q], s = v > 0 ? 1 : -1, a = v * s, o = [], i, x, dd;
+    if (a === P) dd = [16 * s - 1, 16 * s + 1]; else dd = a === N ? ND : a === B ? BD : a === R ? RD : KD;
+    for (i = 0; i < dd.length; i++) { x = q + dd[i]; while (!(x & 0x88)) { if (g.b[x]) { if (g.b[x] * s < 0) o.push([x, dd[i]]); break; } if (a < B || a === K) break; x += dd[i]; } }
+    return o;
+  }
+  // Приём хода: {k:'mate'|'fork'|'pin'|'skewer'|'disc'|'win'|'promo'|'check'|'', sq:[...]}
+  function motif(g, u) {
+    var m = g.find(u); if (!m) return { k: '' };
+    var x = m >> 7 & 127, f = m & 127, s = g.t, cap = Math.abs(g.b[x]), gain = cap ? see(g, m) : 0, before = {}, i, q;
+    for (q = 0; q < 128; q++) if (!(q & 0x88) && g.b[q] * s > 2 && q !== f && Math.abs(g.b[q]) < 6) before[q] = targets(g, q).map(function (z) { return z[0]; });
+    g.make(m); var out = { k: '', to: nm(x), cap: cap, gain: gain, p: Math.abs(g.b[x]), sq: [] };
+    var chk = g.check(), ov = chk && !g.legal().length;
+    if (ov) { out.k = 'mate'; g.undo(); return out; }
+    var a = Math.abs(g.b[x]), safe = !g.legal().some(function (z) { return (z >> 7 & 127) === x && see(g, z) > 0; });
+    var good = targets(g, x).filter(function (z) { var v = Math.abs(g.b[z[0]]); return v === K || VAL[v] > VAL[a] + 50 || (v > 1 && !g.att(z[0], -s)); });
+    if (safe && good.length > 1) { out.k = 'fork'; out.sq = good.map(function (z) { return nm(z[0]); }); }
+    if (!out.k) for (q in before) { q = +q; if (g.b[q] * s <= 0) continue; targets(g, q).forEach(function (z) { if (before[q].indexOf(z[0]) < 0) { var v = Math.abs(g.b[z[0]]); if (v === K || VAL[v] > VAL[Math.abs(g.b[q])] + 50 || (v > 1 && !g.att(z[0], -s))) { out.k = out.k || 'disc'; out.sq = [nm(q), nm(z[0])]; } } }); }
+    if (!out.k && gain > 60) out.k = 'win';
+    if (!out.k && safe && a >= B && a <= Q) targets(g, x).forEach(function (z) { var y = z[0] + z[1]; while (!(y & 0x88) && !g.b[y]) y += z[1]; if ((y & 0x88) || g.b[y] * s >= 0) return; var v1 = Math.abs(g.b[z[0]]), v2 = Math.abs(g.b[y]); if (v1 > 1 && (v2 === K || VAL[v2] > VAL[v1] + 50)) { out.k = 'pin'; out.sq = [nm(z[0]), nm(y)]; } else if (v1 === K || (VAL[v1] > VAL[a] && v2 > 1)) { if (v2 > 1) { out.k = 'skewer'; out.sq = [nm(z[0]), nm(y)]; } } });
+    if (m >> 14 === Q && safe) out.k = 'promo';
+    if (!out.k && chk) out.k = 'check';
+    out.chk = chk; g.undo(); return out;
+  }
+  return { Game: Game, START: START, uci: uci, sq: sq, nm: nm, analyze: analyze, bot: bot, see: see, hanging: hanging, motif: motif, VAL: VAL, MATE: MATE };
+})();
+</script>
+<script>
+/* Уроки. Шаги: say — объяснение (a — стрелки, m — поля), do — найди ход (s — решение через пробел, | — варианты), line — разучиваем по ходам, play — доиграй сам. */
+var STAGES = [
+ { id: 'p', p: 'P', name: 'Зоркий глаз', sub: 'Ничего не терять зря', ex: ['win'], L: [
+  { n: 'Сколько стоят фигуры', S: [
+   { k: 'say', f: '7k/8/8/8/8/8/P1N1B1R1/3Q2K1 w - - 0 1', m: ['a2', 'c2', 'e2', 'g2', 'd1'], t: 'Привет! Я тренер Слон Савелий. Начнём с цен. Пешка стоит 1, конь 3, слон 3, ладья 5, ферзь 9. Король бесценный: потерял его, и партия кончилась.' },
+   { k: 'say', f: '6k1/pp3rp1/7p/7B/8/8/PP3PPP/5RK1 w - - 0 1', a: ['h5f7'], m: ['f7'], t: 'Перед каждым разменом считай: что отдаю и что получаю. Слон бьёт ладью, король бьёт слона. Отдали 3, получили 5. Выгодно!' },
+   { k: 'do', f: '6k1/pp3rp1/7p/7B/8/8/PP3PPP/5RK1 w - - 0 1', s: 'h5f7', t: 'Сделай этот выгодный размен сам.', h: 'Слон с h5 смотрит прямо на ладью.', o: 'Верно. Обмен слона на ладью называется «выиграть качество».' },
+   { k: 'do', f: '4r1k1/2p2ppp/3b4/n7/8/2Q5/5PPP/3R2K1 w - - 0 1', s: 'c3a5', t: 'Можно взять слона d6 ладьёй или коня a5 ферзём. Одну фигуру защищают, другую нет. Какую берём?', h: 'Слона d6 защищает пешка c7. А кто защищает коня?', o: 'Точно! Конь стоял без защиты. А за слона пришлось бы отдать ладью.' } ] },
+  { n: 'Кто нападает, кто защищает', S: [
+   { k: 'say', f: '6k1/r2n1ppp/8/8/8/3R4/3R1PPP/6K1 w - - 0 1', a: ['d3d7', 'a7d7'], m: ['d7'], t: 'Как понять, можно ли бить? Посчитай нападающих и защитников. На коня d7 смотрят две мои ладьи, а защищает его одна. Два больше одного, значит, бить можно!' },
+   { k: 'do', f: '6k1/r2n1ppp/8/8/8/3R4/3R1PPP/6K1 w - - 0 1', s: 'd3d7 a7d7 d2d7', t: 'Забери коня и доведи размен до конца.', h: 'Бей передней ладьёй, вторая её поддержит.', o: 'Отлично! Две ладьи на одной линии называются «сдвоенные». Это большая сила.' },
+   { k: 'do', f: 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 1', s: 'f6h5', t: 'Ты играешь чёрными. Белый ферзь вышел очень рано. Не зевнул ли его соперник?', h: 'Посмотри, куда прыгает конь f6.', o: 'Целый ферзь бесплатно! Перед каждым ходом спрашивай себя: «А нет ли бесплатной фигуры?»' },
+   { k: 'do', f: 'r4rk1/1pp2ppp/p1n5/3q4/8/2N2Q2/PP3PPP/R4RK1 w - - 0 1', s: 'c3d5', t: 'Чёрный ферзь напал на твоего ферзя. Меняться ферзями? Или есть что-то получше?', h: 'Кто ещё из твоих фигур видит поле d5?', o: 'Да! Бить надо самой дешёвой фигурой. Конём намного выгоднее, чем ферзём.' } ] },
+  { n: 'Пять способов спасти фигуру', S: [
+   { k: 'say', f: '4r1k1/pp3pp1/7p/8/4N3/8/PP3PPP/3R2K1 w - - 0 1', a: ['e8e4'], m: ['e4'], t: 'На твою фигуру напали. Не пугайся, есть пять способов: 1) уйти, 2) защитить, 3) закрыться, 4) побить нападающего, 5) напасть в ответ на что-то дороже.' },
+   { k: 'do', f: '4r1k1/pp3pp1/7p/8/4N3/8/PP3PPP/3R2K1 w - - 0 1', s: 'f2f3', ok: ['e4d6','f2f3','e4g3','e4c3','e4c5','d1e1','e4d2','d1d4'], t: 'Ладья напала на коня e4. Спаси его любым хорошим способом.', h: 'Его можно защитить пешкой или увести в сторону.', o: 'Конь в безопасности.' },
+   { k: 'do', f: '6k1/pp3ppp/8/8/8/1bN5/P1R2PPP/6K1 w - - 0 1', s: 'a2b3', t: 'Слон напал на твою ладью. Уходить? Сначала проверь, нельзя ли побить самого обидчика.', h: 'Посмотри на пешку a2.', o: 'Лучший способ: забрать того, кто нападает!' },
+   { k: 'do', f: '6k1/pp3pp1/7p/8/6b1/8/PP3PPP/3R2K1 w - - 0 1', s: 'd1d4|d1d8', x: 1, t: 'Слон снова напал на ладью. Уйди ладьёй так, чтобы самому сделать полезный ход.', h: 'Попробуй уйти на поле, откуда ладья нападёт на слона.', o: 'Уходить лучше с пользой: с шахом или с нападением. Это называется «выиграть темп».' } ] },
+  { n: 'Шах! Три выхода', S: [
+   { k: 'say', f: '6k1/5ppp/8/8/8/3B4/2R2PPP/r5K1 w - - 0 1', a: ['a1g1'], m: ['g1'], t: 'Шах не страшен, если знать три выхода: ПОБИТЬ фигуру, ЗАКРЫТЬСЯ своей или УЙТИ королём. Всегда проверяй именно в таком порядке.' },
+   { k: 'do', f: '6k1/5ppp/8/8/8/5N2/5PPP/4r1K1 w - - 0 1', s: 'f3e1', t: 'Тебе шах. Первый вопрос: можно ли побить ладью?', h: 'Конь f3 дотягивается до e1.', o: 'Побил! Самый приятный выход.' },
+   { k: 'do', f: '6k1/5ppp/8/8/8/3B4/2R2PPP/r5K1 w - - 0 1', s: 'd3f1', t: 'Побить нельзя. Закройся, но так, чтобы ничего не потерять.', h: 'Если закрыться ладьёй на c1, её побьют. А слоном?', o: 'Правильно. Слона на f1 защищает король.' },
+   { k: 'do', f: '6k1/5ppp/8/8/8/8/1r3PP1/3q2K1 w - - 0 1', s: 'g1h2', t: 'Не побить и не закрыться. Остаётся третий выход.', h: 'Найди поле, которое чёрные не бьют.', o: 'Ушёл. Видишь, выход почти всегда есть.' } ] } ] },
+
+ { id: 'n', p: 'N', name: 'Сильное начало', sub: 'Дебют: первые десять ходов', ex: ['win', 'm1'], L: [
+  { n: 'Три правила дебюта', S: [
+   { k: 'say', f: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', m: ['d4', 'e4', 'd5', 'e5'], t: 'В начале партии помни три правила: 1) займи центр пешками, 2) выведи коней и слонов, 3) спрячь короля рокировкой. Центр подсвечен.' },
+   { k: 'line', f: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', t: 'Разучим «итальянскую партию». Ей больше 400 лет, и её до сих пор играют чемпионы.', l: [['e2e4', 'Пешка на e4: занимаем центр и открываем дорогу слону и ферзю.'], ['e7e5'], ['g1f3', 'Конь на f3: выводим фигуру и сразу нападаем на пешку e5.'], ['b8c6'], ['f1c4', 'Слон на c4: целится в f7, самое слабое поле чёрных.'], ['f8c5'], ['c2c3', 'Пешка на c3: готовим сильный центр, пешку на d4.'], ['g8f6'], ['d2d3', 'Пешка на d3: спокойно защищаем e4.'], ['d7d6'], ['e1g1', 'Рокировка! Король спрятан, ладья вышла в игру.']], o: 'Молодец! Ты разыграл дебют как взрослый мастер.' },
+   { k: 'do', f: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2', s: 'g1f3|f1c4|b1c3|d2d4', x: 1, t: 'Теперь сам, без подсказки. Какой ход подходит к правилам дебюта?', h: 'Выведи коня или слона поближе к центру.', o: 'Да, так развивают фигуры!' } ] },
+  { n: 'Прячем короля', S: [
+   { k: 'say', f: 'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 1', a: ['e1g1', 'h1f1'], t: 'Рокировка: король шагает на две клетки, ладья перепрыгивает через него. Нельзя, если король или ладья уже ходили, если стоит шах или король проходит через битое поле.' },
+   { k: 'do', f: 'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 1', s: 'e1g1', x: 1, t: 'Спрячь короля: нажми на короля, потом на g1.', h: 'Король с e1 на g1.', o: 'Король в домике за тремя пешками.' },
+   { k: 'do', f: 'rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 0 1', s: 'e5c6', t: 'А вот что бывает с королём в центре. Чёрный король на одной линии с твоим ферзём. Между ними только твой конь! Куда прыгнуть?', h: 'Конь уйдёт, ферзь даст шах. Пусть конь при этом нападёт на что-то дорогое.', o: 'Шах королю и нападение на ферзя сразу! Поэтому королю нельзя долго стоять в центре.' } ] },
+  { n: 'Детский мат: поставить и отбить', S: [
+   { k: 'say', f: 'r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3', a: ['h5f7', 'c4f7'], m: ['f7'], t: 'Самая известная ловушка. Ферзь и слон вместе смотрят на f7. Это поле защищает только король, поэтому оно слабое.' },
+   { k: 'do', f: 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 1', s: 'h5f7', t: 'Чёрные не заметили угрозу. Поставь мат!', h: 'Ферзь бьёт на f7, слон его защищает.', o: 'Мат! Но против сильных игроков это не пройдёт. Сейчас научу отбиваться.' },
+   { k: 'do', f: 'r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3', s: 'g7g6|d8e7', ok: ['d8e7','g7g6','g8h6','d8f6'], t: 'Теперь ты чёрный, и детский мат грозит тебе. Отбейся!', h: 'Закрой ферзю дорогу пешкой g или защити f7 ферзём.', o: 'Отбился!' },
+   { k: 'do', f: 'r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 0 1', s: 'g8f6', ok: ['g8f6','d8e7','d8f6','f7f5','g8h6'], t: 'Ферзь отошёл на f3 и снова смотрит на f7. Закройся так, чтобы ещё и вывести фигуру.', h: 'Конь на f6 закроет линию.', o: 'Ты вывел две фигуры, а соперник гоняет ферзя. У тебя уже лучше.' } ] },
+  { n: 'Не выводи ферзя рано', S: [
+   { k: 'say', f: 'rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1', m: ['d5'], t: 'Ферзь самый дорогой. Если вывести его рано, лёгкие фигуры будут на него нападать, а он только убегать. Соперник развивается, а ты теряешь ходы.' },
+   { k: 'do', f: 'rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1', s: 'b1c3', t: 'Чёрный ферзь вылез в центр. Выведи фигуру и сразу напади на него.', h: 'Какой конь может напасть на d5?', o: 'Развитие с нападением: два дела одним ходом!' },
+   { k: 'line', f: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', c: -1, t: 'Теперь играем чёрными. Соперник начинает, ты отвечаешь по тем же трём правилам.', l: [['e2e4'], ['e7e5', 'Занимаем свою часть центра.'], ['g1f3'], ['b8c6', 'Защищаем пешку e5 и выводим коня.'], ['f1c4'], ['f8c5', 'Слон на хорошую диагональ, смотрит на f2.'], ['c2c3'], ['g8f6', 'Конь выходит и нападает на e4.'], ['d2d3'], ['d7d6', 'Укрепляем e5, открываем дорогу второму слону.'], ['e1g1'], ['e8g8', 'Рокировка, король в домике.']], o: 'Отлично! Теперь ты умеешь начинать и белыми, и чёрными.' } ] } ] },
+
+ { id: 'b', p: 'B', name: 'Тактика', sub: 'Удары, которые выигрывают фигуры', ex: ['fork', 'pin', 'disc'], L: [
+  { n: 'Вилка', S: [
+   { k: 'say', f: 'r3k3/ppN2ppp/8/8/8/8/PP3PPP/4K3 b - - 0 1', a: ['c7e8', 'c7a8'], m: ['e8', 'a8'], t: 'Вилка: одна фигура нападает сразу на две. Спасти можно только одну! Конь с c7 даёт шах и бьёт ладью. Лучшие вилки начинаются с шаха.' },
+   { k: 'do', f: 'r3k3/pp3ppp/8/1N6/8/8/PP3PPP/4K3 w - - 0 1', s: 'b5c7 e8d7 c7a8', t: 'Сделай вилку и забери ладью.', h: 'Ищи поле, откуда конь видит и короля, и ладью.', o: 'Съел!' },
+   { k: 'do', f: '6k1/3q1p1p/6p1/8/4N3/8/5PPP/6K1 w - - 0 1', s: 'e4f6 g8g7 f6d7', t: 'Найди вилку: король и ферзь.', h: 'Конь любит поля, откуда бьёт сразу двоих. Проверь f6.', o: 'Ферзь пойман обычным конём!' },
+   { k: 'do', f: 'r5k1/pp3ppp/8/2n1b3/8/2N5/PP1P1PPP/2BR2K1 w - - 0 1', s: 'd2d4', t: 'Даже пешка умеет делать вилку. Покажи!', h: 'Конь c5 и слон e5 стоят через одну клетку.', o: 'Пешечная вилка: сразу две фигуры под ударом.' },
+   { k: 'do', f: 'r5k1/p5pp/8/8/8/8/PP3PPP/3Q2K1 w - - 0 1', s: 'd1d5 g8h8 d5a8', t: 'И ферзь мастер вилок. Найди шах с нападением на ладью.', h: 'Нужна диагональ, где стоят и король, и вторая диагональ на ладью.', o: 'Здорово! Ищи фигуры без защиты: на них и строят вилки.' } ] },
+  { n: 'Связка', S: [
+   { k: 'say', f: '4k3/pp3ppp/2n5/1B6/3P4/8/PP3PPP/6K1 w - - 0 1', a: ['b5e8'], m: ['c6', 'e8'], t: 'Связка: фигура не может уйти, потому что за ней стоит король или кто-то дороже. Конь c6 связан: отойдёт, и королю будет шах. Так ходить нельзя!' },
+   { k: 'do', f: '4k3/pp3ppp/2n5/1B6/3P4/8/PP3PPP/6K1 w - - 0 1', s: 'd4d5', t: 'Главное правило: на связанную фигуру нападай ещё раз! Лучше всего пешкой.', h: 'Конь никуда не убежит. Какая пешка может на него напасть?', o: 'Конь стоит и ждёт, пока его съедят.' },
+   { k: 'do', f: '4k3/pp3ppp/4q3/8/8/8/PP3PPP/3R1K2 w - - 0 1', s: 'd1e1', t: 'Поймай ферзя в связку.', h: 'Ферзь и король стоят на одной вертикали.', o: 'Ферзю некуда деться: за спиной король.' },
+   { k: 'do', f: '5rk1/1pp2pp1/p6p/8/8/4Q3/PPP2P1P/6RK w - - 0 1', s: 'e3h6', t: 'Связанная фигура плохо защищает. Пешку g7 связала ладья. Что теперь можно взять?', h: 'Пешка g7 не может бить на h6: за ней король.', o: 'Точно! Ферзя брать нельзя, а на g7 уже грозит мат.' } ] },
+  { n: 'Сквозной удар', S: [
+   { k: 'say', f: '4q3/pp4pp/8/4k3/8/8/PP4PP/4R1K1 b - - 0 1', a: ['e1e8'], m: ['e5', 'e8'], t: 'Сквозной удар похож на связку, только наоборот: впереди стоит дорогая фигура. Она уходит, и мы бьём того, кто был за ней.' },
+   { k: 'do', f: '4q3/pp4pp/8/4k3/8/8/PP4PP/R5K1 w - - 0 1', s: 'a1e1 e5f6 e1e8', t: 'Выиграй ферзя сквозным ударом.', h: 'Дай шах по вертикали e.', o: 'Король отошёл, ферзь пропал.' },
+   { k: 'do', f: '8/1r4pp/8/3k4/8/8/4BPPP/6K1 w - - 0 1', s: 'e2f3 d5c5 f3b7', t: 'То же самое, но слоном по диагонали.', h: 'Король d5 и ладья b7 на одной диагонали.', o: 'Есть! Замечай фигуры, стоящие на одной линии.' } ] },
+  { n: 'Вскрытое нападение', S: [
+   { k: 'say', f: 'r1b1kbnr/pp3ppp/4p3/3pP3/3q4/3B4/PP3PPP/RNBQ1RK1 w kq - 0 1', a: ['d1d4'], m: ['d3'], t: 'Одна фигура отходит и открывает дорогу другой. Получаются сразу две угрозы. Слон d3 загораживает ферзю дорогу к чёрному ферзю.' },
+   { k: 'do', f: 'r1b1kbnr/pp3ppp/4p3/3pP3/3q4/3B4/PP3PPP/RNBQ1RK1 w kq - 0 1', s: 'd3b5', t: 'Уйди слоном так, чтобы чёрным было не до спасения ферзя.', h: 'Уходи с шахом!', o: 'Шах слоном, а в это время открылся ферзь. Чёрный ферзь потерян.' },
+   { k: 'do', f: 'rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 1', s: 'd3d8 e8d8 d2g5 d8c7 g5d8', t: 'Знаменитый мат Рети, 1910 год. Белые жертвуют ферзя, чтобы дать двойной шах. Найди первый ход!', h: 'Отдай ферзя на d8, король его возьмёт. Потом слон откроет ладью.', o: 'Двойной шах самый сильный: закрыться сразу от двоих нельзя, можно только убегать.' } ] },
+  { n: 'Убери защитника', S: [
+   { k: 'say', f: '4qrk1/ppp2ppp/5n2/6B1/8/3B3Q/PPP2PPP/6K1 w - - 0 1', a: ['h3h7', 'f6h7'], m: ['f6'], t: 'Хочется поставить мат на h7. Но поле охраняет конь f6. Значит, сначала надо убрать охранника!' },
+   { k: 'do', f: '4qrk1/ppp2ppp/5n2/6B1/8/3B3Q/PPP2PPP/6K1 w - - 0 1', s: 'g5f6', t: 'Убери защитника поля h7.', h: 'Слон g5 нападает на коня.', o: 'Конь снят, и мат на h7 уже не остановить без больших потерь.' },
+   { k: 'do', f: '2r3k1/5ppp/8/2n5/8/8/5PPP/2R1R1K1 w - - 0 1', s: 'c1c5 c8c5 e1e8', t: 'Ладья c8 делает две работы: защищает коня и сторожит последнюю линию. Перегрузи её!', h: 'Возьми коня. Что будет, если ладья побьёт в ответ?', o: 'Один охранник не может стеречь два места сразу.' } ] } ] },
+
+ { id: 'r', p: 'R', name: 'Учимся ставить мат', sub: 'Рисунки мата, которые надо знать', ex: ['m1', 'm2'], L: [
+  { n: 'Мат на последней линии', S: [
+   { k: 'say', f: '3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1', a: ['d8g8'], m: ['f7', 'g7', 'h7'], t: 'Короля заперли его же пешки. Ладья приходит на последнюю линию, и это мат. Самый частый мат в детских партиях.' },
+   { k: 'do', f: '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', s: 'd1d8', t: 'Поставь мат.', h: 'Ладья идёт до конца доски.', o: 'Мат!' },
+   { k: 'do', f: 'r5k1/5ppp/8/8/8/8/4QPPP/4R1K1 w - - 0 1', s: 'e2e8 a8e8 e1e8', t: 'Последнюю линию сторожит ладья. Но у тебя два бойца против одного. Мат в 2 хода!', h: 'Не жалей ферзя: ладья его возьмёт, а твоя ладья добьёт.', o: 'Пожертвовал ферзя и выиграл партию. Красота!' },
+   { k: 'do', f: '3r2k1/5ppp/8/8/8/8/R4PPP/6K1 w - - 0 1', s: 'h2h3', ok: ['g1f1','h2h3','a2a1','g2g4','f2f4','g2g3','h2h4','f2f3'], t: 'Теперь такой мат грозит тебе: ладья хочет на d1. Защитись!', h: 'Сделай королю форточку: двинь пешку рядом с ним.', o: 'Опасность прошла. Форточка пешкой h часто спасает в середине партии.' } ] },
+  { n: 'Ферзь с помощником', S: [
+   { k: 'say', f: '6k1/5pQp/5Pp1/8/8/8/5PPP/6K1 b - - 0 1', a: ['f6g7'], m: ['g7'], t: 'Ферзь подходит вплотную к королю, а помощник его охраняет. Король взять ферзя не может. Помощником бывает пешка, слон, конь, ладья или король.' },
+   { k: 'do', f: '6k1/5p1p/5PpQ/8/8/8/5PPP/6K1 w - - 0 1', s: 'h6g7', t: 'Помощник: пешка f6. Мат в 1 ход.', h: 'Какое поле рядом с королём защищает пешка?', o: 'Мат!' },
+   { k: 'do', f: 'r4rk1/ppp2ppp/8/8/7Q/3B4/PPP2PPP/6K1 w - - 0 1', s: 'h4h7', t: 'Помощник: слон d3.', h: 'Слон d3 смотрит по диагонали на h7.', o: 'Мат! Ферзь и слон на h7: запомни этот рисунок.' },
+   { k: 'do', f: 'r4rk1/ppp2ppp/8/6N1/8/7Q/PPP2PPP/6K1 w - - 0 1', s: 'h3h7', t: 'Помощник: конь g5.', h: 'Конь тоже охраняет h7.', o: 'Мат! Ферзь и конь лучшие друзья.' },
+   { k: 'do', f: '3k4/8/3K4/8/8/8/8/6Q1 w - - 0 1', s: 'g1g8', t: 'Помощник: король. Найди мат.', h: 'Твой король забрал поля перед чёрным. Дай шах сбоку.', o: 'Мат!' } ] },
+  { n: 'Спёртый мат', S: [
+   { k: 'say', f: '6rk/5Npp/8/8/8/8/5PPP/6K1 b - - 0 1', a: ['f7h8'], m: ['g8', 'g7', 'h7'], t: 'Короля так тесно окружили свои фигуры, что он не может сделать ни шага. Тут конь даёт шах, и это мат! Закрыться от коня нельзя.' },
+   { k: 'do', f: '6rk/6pp/8/6N1/8/8/5PPP/6K1 w - - 0 1', s: 'g5f7', t: 'Поставь спёртый мат.', h: 'Прыгни туда, откуда конь видит угол h8.', o: 'Мат одним конём!' },
+   { k: 'do', f: '5r1k/6pp/7N/8/2Q5/8/5PPP/6K1 w - - 0 1', s: 'c4g8 f8g8 h6f7', t: 'А теперь заставь чёрных самих запереть короля. Мат в 2 хода.', h: 'Ферзь на g8! Брать его придётся ладьёй.', o: 'Это знаменитый мат Филидора. Ты запер короля его же ладьёй.' } ] },
+  { n: 'Мат в два хода', S: [
+   { k: 'say', f: '4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 1', t: 'Чтобы найти мат в 2, смотри сначала все шахи. Потом все взятия. Даже самые странные! Шах заставляет соперника отвечать, поэтому считать легче.' },
+   { k: 'do', f: '4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 1', s: 'b3b8 d7b8 d1d8', t: 'Концовка партии Пола Морфи, 1858 год. Он играл её в театре, во время оперы! Мат в 2 хода.', h: 'Отвлеки коня d7 жертвой ферзя.', o: 'Ты нашёл ход великого Морфи!' },
+   { k: 'do', f: 'rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 1', s: 'f3e5 g4d1 c4f7 e8e7 c3d5', t: 'Мат Легаля. Конь f3 связан с ферзём. Но если за ферзя дают мат, связка не страшна! Начинай.', h: 'Бей конём пешку e5 и не бойся за ферзя.', o: 'Три лёгкие фигуры заматовали короля, пока соперник ел ферзя.' } ] } ] },
+
+ { id: 'q', p: 'Q', name: 'Выход из трудного положения', sub: 'Как спасаться, когда плохо', ex: ['def', 'win'], L: [
+  { n: 'Лучшая защита: удар первым', S: [
+   { k: 'say', f: '1r4k1/1b3ppp/8/8/6q1/3Q4/PP3PPP/3R2K1 w - - 0 1', a: ['g4g2'], m: ['g2'], t: 'Чёрные грозят матом на g2. Прежде чем защищаться, проверь: а нет ли у меня удара раньше? Смотри шахи!' },
+   { k: 'do', f: '1r4k1/1b3ppp/8/8/6q1/3Q4/PP3PPP/3R2K1 w - - 0 1', s: 'd3d8 b8d8 d1d8', t: 'Опереди соперника.', h: 'Последняя линия у чёрных слабая. Вспомни жертву ферзя.', o: 'Соперник не успел на один ход!' },
+   { k: 'do', f: 'r4rk1/ppp1bppp/8/8/7Q/3B4/PPP2PPP/6K1 w - - 0 1', s: 'h4h7', t: 'Слон e7 напал на твоего ферзя. Убегаем?', h: 'Не спеши убегать. Проверь поле h7.', o: 'Мат! Если на тебя напали, сначала ищи свой удар.' },
+   { k: 'do', f: 'r1b1k1nr/pppp1ppp/2n2q2/2b1p3/2B1P3/2N5/PPPP1PPP/R1BQK1NR w KQkq - 0 1', s: 'g1f3', ok: ['g1f3'], t: 'А тут своего удара нет, зато грозит мат на f2. Закройся с пользой: выведи фигуру.', h: 'Чёрный ферзь смотрит на f2 по вертикали f. Кто может встать между ними?', o: 'Защитился и развил фигуру. Два дела сразу.' } ] },
+  { n: 'Спасительный пат', S: [
+   { k: 'say', f: '7k/5Q2/8/8/8/8/8/6K1 b - - 0 1', m: ['g8', 'g7', 'h7'], t: 'Пат: шаха нет, но и ходить некуда. Это ничья! Проигрываешь? Ищи пат. Выигрываешь? Берегись пата!' },
+   { k: 'do', f: '6Q1/1r5p/8/8/8/7k/5q2/7K w - - 0 1', s: 'g8g3', t: 'У чёрных лишняя ладья, и грозит мат. Но твоему королю уже некуда ходить! Отдай ферзя так, чтобы его обязательно взяли.', h: 'Поставь ферзя вплотную к чёрному королю, с шахом. Возьмут, и будет пат.', o: 'Чем бы ни взяли ферзя, будет пат. Ничья вместо поражения!' },
+   { k: 'do', f: 'k7/8/1K6/8/8/8/8/3Q4 w - - 0 1', s: 'd1d8', t: 'Теперь выигрываешь ты. Поставь мат, но не пат! Проверь: после твоего хода есть шах?', h: 'Дай шах по последней линии.', o: 'Мат! А после хода на d7 был бы пат, и победа пропала бы.' } ] },
+  { n: 'Вечный шах', S: [
+   { k: 'say', f: '6k1/6p1/8/8/4Q3/8/qr3PPP/6K1 w - - 0 1', a: ['e4e8', 'e8h5', 'h5e8'], t: 'У чёрных лишняя ладья, и они сами грозят матом. Но если давать шах каждый ход и король не может спрятаться, будет ничья. Позиция повторилась три раза, и всё.' },
+   { k: 'do', f: '6k1/6p1/8/8/4Q3/8/qr3PPP/6K1 w - - 0 1', s: 'e4e8 g8h7 e8h5 h7g8 h5e8', t: 'Спасись вечным шахом: гоняй короля туда и обратно.', h: 'Шахи с полей e8 и h5.', o: 'Ничья вместо поражения! Это считается маленькой победой.' } ] },
+  { n: 'Проигрываешь? Борись!', S: [
+   { k: 'say', f: '1r4k1/3q1p1p/6p1/8/4N3/7P/5PP1/6K1 w - - 0 1', t: 'Советы, если стало хуже: не меняй фигуры (меняй пешки), прячь короля, создавай угрозы и ставь ловушки. Соперник расслабится и ошибётся.' },
+   { k: 'do', f: '1r4k1/3q1p1p/6p1/8/4N3/7P/5PP1/6K1 w - - 0 1', s: 'e4f6 g8g7 f6d7', t: 'У соперника ферзь и ладья против одного коня. Кажется, всё пропало? Найди чудо!', h: 'Вспомни урок про вилку.', o: 'Один конь отыграл ферзя и теперь нападает на ладью. Никогда не сдавайся раньше времени!' },
+   { k: 'do', f: '8/4k3/4P3/4K3/8/8/8/8 b - - 0 1', s: 'e7e8', t: 'Ты чёрный, у соперника пешка. Один ход делает ничью, остальные проигрывают. Куда отойти?', h: 'Стой прямо напротив пешки, чтобы на Крd6 ответить Крd8.', o: 'Отлично! Прямо назад, и белым не пройти. Это ничья.' } ] } ] },
+
+ { id: 'k', p: 'K', name: 'Эндшпиль', sub: 'Мало фигур, много точности', ex: ['m1', 'm2', 'win'], L: [
+  { n: 'Мат двумя ладьями', S: [
+   { k: 'say', f: '8/8/8/4k3/R7/1R6/8/6K1 b - - 0 1', a: ['a4h4', 'b3h3'], t: 'Лесенка: одна ладья отрезает линию, вторая даёт шах на следующей. Шаг за шагом король отступает к краю. Подойдёт близко? Уведи ладью на другой конец доски.' },
+   { k: 'play', f: '8/8/8/4k3/8/8/8/RR4K1 w - - 0 1', goal: 'mate', t: 'Поставь мат двумя ладьями. Я буду убегать!', h: 'Ладья на a4, потом другая даёт шах на b5, и так до края.', o: 'Лесенка построена. Мат!' } ] },
+  { n: 'Мат ферзём', S: [
+   { k: 'say', f: '8/8/8/4k3/2Q5/8/8/4K3 b - - 0 1', m: ['d6', 'e6', 'f6', 'f5'], t: 'Один ферзь мат не поставит, нужен король. Ставь ферзя «ходом коня» от чёрного короля, и клетка вокруг него будет сжиматься. Когда загонишь на край, веди своего короля.' },
+   { k: 'play', f: '8/8/8/4k3/8/8/8/3QK3 w - - 0 1', goal: 'mate', t: 'Поставь мат. Осторожно: не сделай пат!', h: 'Ферзь на расстоянии хода коня от короля. На краю оставь ему хотя бы одно поле, пока не подошёл твой король.', o: 'Мат ферзём! Теперь каждая пешка, ставшая ферзём, приносит тебе победу.' } ] },
+  { n: 'Квадрат пешки', S: [
+   { k: 'say', f: '8/8/8/P4k2/8/8/8/6K1 w - - 0 1', m: ['a5', 'd5', 'd8', 'a8'], t: 'Догонит ли король пешку? Нарисуй квадрат от пешки до последней линии. Если король успевает войти в квадрат, он догонит. Нет? Пешка станет ферзём.' },
+   { k: 'do', f: '8/8/8/P4k2/8/8/8/6K1 w - - 0 1', s: 'a5a6 f5e6 a6a7 e6d7 a7a8q', t: 'Чёрный король вне квадрата. Веди пешку в ферзи!', h: 'Просто беги пешкой вперёд.', o: 'Новый ферзь!' },
+   { k: 'do', f: '8/8/8/P3k3/8/8/8/6K1 b - - 0 1', s: 'e5d6|e5d5', ok: ['e5d5','e5d6'], t: 'Теперь ты чёрный. Войди в квадрат и догони пешку.', h: 'Иди по диагонали или сразу к пешке.', o: 'Успел! Пешку не пустим.' } ] },
+  { n: 'Король ведёт пешку', S: [
+   { k: 'say', f: '4k3/8/4K3/4P3/8/8/8/8 b - - 0 1', a: ['e6d7', 'e6f7'], t: 'Короли друг напротив друга: это «оппозиция». Кто должен ходить, тот уступает. Правило: король идёт ВПЕРЕДИ пешки, а не за ней.' },
+   { k: 'do', f: '4k3/8/8/4K3/4P3/8/8/8 w - - 0 1', s: 'e5e6', ok: ['e5e6','e5f6','e5d6'], t: 'Куда идти королю, чтобы провести пешку?', h: 'Веди короля вперёд, пешку пока не трогай.', o: 'Да, король расчищает дорогу.' },
+   { k: 'play', f: '4k3/8/8/4K3/4P3/8/8/8 w - - 0 1', goal: 'promo', t: 'Проведи пешку в ферзи сам. Я защищаюсь изо всех сил.', h: 'Король впереди. Когда чёрный король уступит, иди вбок и вперёд, а потом толкай пешку.', o: 'Пешка дошла. Ты знаешь самый важный эндшпиль на свете!' } ] },
+  { n: 'Мат ладьёй', S: [
+   { k: 'say', f: '8/8/8/3k4/8/3K4/8/4R3 b - - 0 1', a: ['e1e8'], m: ['e4', 'e5', 'e6'], t: 'Самый трудный из простых матов. Ладья строит стену, король помогает. Когда короли встали друг напротив друга, давай шах ладьёй сбоку: чёрному королю придётся отойти.' },
+   { k: 'play', f: '8/8/8/8/3k4/8/8/R3K3 w - - 0 1', goal: 'mate', t: 'Поставь мат ладьёй. Не торопись, у тебя 50 ходов.', h: 'Отрежь короля ладьёй, подведи своего короля напротив и дай шах сбоку.', o: 'Мат ладьёй! Это уже уровень настоящего разрядника.' } ] } ] },
+
+ { id: 'g', p: 'Q', name: 'Думай как мастер', sub: 'План на всю партию', ex: ['fork', 'm2', 'win', 'disc', 'def'], L: [
+  { n: 'Четыре вопроса перед ходом', S: [
+   { k: 'say', f: 'r1b1k1nr/pppp1ppp/2n2q2/2b1p3/2B1P3/2N5/PPPP1PPP/R1BQK1NR w KQkq - 0 1', t: 'Перед каждым ходом спроси себя: 1) Что задумал соперник? 2) Есть ли у меня шах, взятие, угроза? 3) Не зеваю ли я? 4) Какая фигура у меня стоит хуже всех?' },
+   { k: 'do', f: '2kr3r/ppp2ppp/2n5/3q4/3P2b1/2P2N2/P4PPP/R1BQ1RK1 w - - 0 1', s: 'h2h3', ok: ['f1e1','c1e3','d1d3','c1f4','d1e2','h2h3','a1b1','c1d2','c1a3','d1b3','c1b2','d1c2'], t: 'Вопрос 1 и 4: коня связал слон. Сделай полезный спокойный ход, который ничего не зевает.', h: 'Можно прогнать слона пешкой или вывести фигуру.', o: 'Спокойно и крепко.' },
+   { k: 'do', f: '3r2k1/pp3ppp/2pp4/4q3/8/8/PP2QPPP/2R1R1K1 w - - 0 1', s: 'e2e5', t: 'У тебя лишняя ладья. Когда у тебя больше фигур, меняйся! Чем их меньше на доске, тем заметнее твоя лишняя.', h: 'Предложи размен самых сильных фигур, а лучше сразу побей.', o: 'Правило: больше материала? Меняй фигуры. Меньше? Избегай разменов.' } ] },
+  { n: 'Ладье нужна дорога', S: [
+   { k: 'say', f: 'r4rk1/pp3ppp/2p1b3/8/8/2P1B3/PP3PPP/R4RK1 w - - 0 1', m: ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8'], t: 'Ладья сильна на открытой линии, где нет пешек. Посмотри: вертикаль d свободна. Кто первый её займёт, тот и хозяин.' },
+   { k: 'do', f: 'r4rk1/pp3ppp/2p1b3/8/8/2P1B3/PP3PPP/R4RK1 w - - 0 1', s: 'a1d1|f1d1', x: 1, t: 'Займи открытую вертикаль.', h: 'Поставь любую ладью на d1.', o: 'Следующая цель: седьмая линия. Там ладья ест пешки одну за другой.' },
+   { k: 'do', f: '6k1/pp3ppp/8/8/8/8/1P3PPP/3R2K1 w - - 0 1', s: 'd1d8', t: 'А что делает ладья на открытой линии, если у соперника нет форточки?', h: 'Иди до самого конца.', o: 'Мат! Вот зачем нужны открытые линии.' } ] },
+  { n: 'Крепкое место для коня', S: [
+   { k: 'say', f: 'r4rk1/pp3ppp/3b4/2p1p3/2P1P3/2N5/PP3PPP/R4RK1 w - - 0 1', m: ['d5'], t: 'Конь любит центр и поля, откуда его не прогнать пешкой. Поле d5 именно такое: чёрные пешки c и e уже прошли мимо. Это «форпост».' },
+   { k: 'do', f: 'r4rk1/pp3ppp/3b4/2p1p3/2P1P3/2N5/PP3PPP/R4RK1 w - - 0 1', s: 'c3d5', x: 1, t: 'Поставь коня на вечное место.', h: 'Конь прыгает на d5.', o: 'Такой конь бывает сильнее ладьи. Теперь ты готов играть настоящие партии. Удачи, чемпион!' } ] } ] }
+];
+</script>
+<script>
+/* Задачи: позиция, решение, тема, трудность. Каждая проверена компьютером. */
+var PUZ = [
+["3r1k2/1q1nbp2/1p1N2p1/pQ4Pr/P2p3p/1P5P/5P2/R1BKR3 w - -","d6b7","win",1],
+["r3k3/3p1p1r/1p5p/8/Pp1QbPp1/6P1/2P1nP1P/R4K2 b q -","e2d4","win",1],
+["8/5k1p/K6p/4QP2/2P5/P2nP3/8/1q6 b - -","d3e5","win",1],
+["r1bqk1nr/ppp4p/2n2p2/3Q4/3P2p1/2P3b1/PP1BP1PP/1R1K1BNR b kq -","d8d5","win",1],
+["r4k1r/pp3pp1/8/4p2p/P1Pnp1b1/7N/3P1PBq/1R1QK2R b - -","h2g2","win",1],
+["1k6/1p6/3p4/3P2p1/P1P5/8/3KP3/1q5Q b - -","b1h1","win",1],
+["6r1/4bpk1/2Q4p/4p3/P7/2P4P/5PBP/1q1R2K1 b - -","b1d1","win",1],
+["4qbr1/2k5/1N4p1/2p4p/3pQ1P1/3P3P/PP2P3/4R1K1 w - -","e4e8","win",1],
+["1k5r/5RbP/1p4pR/1P1pp3/8/p2K4/P1P1n3/2B5 b - -","e2c1","win",1],
+["n1b2b1r/3kpppp/2N2n2/1p6/3qP3/3B4/P1PB1PPP/R2QK2R w KQ -","c6d4","win",1],
+["k7/pp6/8/1PpQp3/P1P1Pr2/5q2/3K1P2/8 b - -","f3f2","win",1],
+["2k5/p5p1/1p4P1/8/8/6Pp/3rN2R/qR3K2 b - -","a1b1","win",1],
+["1r1k3r/2p1n1R1/1p1pq2p/1N3p1P/pPPB1PP1/P1n5/3P4/R2Q1K2 b - -","c3d1","win",1],
+["q2k1bn1/2Nb1p2/B2p2pr/p6p/3P4/BP6/P1P1NPPP/R2R2K1 w - -","c7a8","win",1],
+["3k4/2p5/7p/2p1R3/n6p/3n4/P7/5K2 b - -","d3e5","win",1],
+["1q1k4/5pr1/2Q1pn2/3pP2p/5P1P/2B5/1PP3B1/4K3 w - -","e5f6","win",1],
+["8/2p1k3/B7/3Pp2P/2p1p2P/1r5R/2K5/8 b - -","b3h3","win",1],
+["4r3/3k1pp1/rp6/p2p2P1/8/bP1K1P2/1q1Q2P1/R4R2 b - -","b2b3","win",1],
+["r1bqk3/p3p1br/p1p1p1p1/B3Np1p/3P3P/P6R/1PP2PP1/3RQK2 w - -","a5d8","win",1],
+["1r1k2r1/pb3Qp1/p1pq3p/4p3/4P3/2PP4/P6P/R4RK1 w - -","f7g8","win",1],
+["6k1/pp4pp/3bbr2/P2p4/1R1P4/3p2P1/R2N1pBP/5K2 b - -","d6b4","win",1],
+["8/1p1Nn3/4k3/p7/P4p2/1P1R2pp/3NK1PP/2r5 b - -","h3g2","win",1],
+["r1bqk1rR/p1p2p2/2p1p3/b5p1/4B1P1/4PN2/1PPP1PP1/2BQK3 w q -","h8g8","win",1],
+["r2r3k/pb1q1p2/n2BpNp1/1p2P1Pp/3P3P/2QK4/R1P3P1/5B2 w - -","f6d7","win",1],
+["3r3k/1pp2rpp/2b2p1n/2bqp2P/Pp4P1/3P1P2/1BPQN1R1/RN3K2 b - -","d5f3","win",1],
+["r1b2b2/ppNk2pr/q2P2n1/2p2p1p/2P4P/8/PP1B1PP1/R2QKB1R w KQ -","c7a6","win",1],
+["8/5pk1/4p1p1/3pP1Pp/p1p5/P1P2P2/3R4/4qBK1 b - -","e1d2","win",1],
+["8/2r3pk/2bQ3p/4p1q1/p2pP3/P2P1R2/3N4/3K4 w - -","d6c7","win",1],
+["2bqkb1r/rppp2p1/6n1/p3P1Bp/Q2P4/2P2N2/PP3PPP/R3K2R w KQk -","g5d8","win",1],
+["1r2k2r/pbp2pbp/2pp1np1/P4N2/R3P2P/2q1BQ2/1PP2PP1/5RK1 w k -","f5g7","win",1],
+["2r5/2B3p1/2b3kp/2b1p1q1/p2pP3/P2P1R2/3N4/2QK4 w - -","c1c5","win",1],
+["7r/1b2k2p/p1q1p3/R1n2pp1/8/3RP3/1P3PPP/5QK1 b - -","c5d3","win",1],
+["r1bqkbr1/pp1p2pp/3pp3/1P3pB1/1n1P3P/2N2P2/P1P2KP1/R2Q1BNR w - -","g5d8","win",1],
+["r2qk2r/ppp2p2/5n1p/1b1pp1p1/1BP3P1/4PP1N/Pb2K1BP/1N3Q1R b kq -","b5c4","win",1],
+["r1bqk2r/p2p1ppp/2p5/1p6/1P3b2/2NP1N1P/P1P1P1B1/R1Q1K2R b Qkq -","f4c1","win",1],
+["3k4/qp3prp/r2p1P1p/pbn5/1pPNP1PP/4K3/PP2B3/2R3R1 w - -","f6g7","win",1],
+["r1b1kbnr/pp1p2pp/4N3/4n1q1/2B1P3/2N3P1/PPP4P/R2QK2R w KQ -","e6g5","win",1],
+["R4nk1/5p1p/8/2B3p1/8/6P1/5P1K/4r3 w - -","c5f8","win",1],
+["2r5/p3nkpp/3Rpp2/8/1P2p1P1/P1B1Pq2/5P1P/4K1R1 b - -","c8c3","win",1],
+["r3r1k1/ppp1qpbp/5np1/8/P2N2bN/3PB2P/1PP2PP1/3QK2R b - -","g4d1","win",1],
+["r4b1r/p1p1kppp/3p4/4p3/8/N1P4P/P1PnP2R/1R2K1B1 b - -","d2b1","win",1],
+["3r4/4BBp1/1p5k/p3p3/3P4/7b/2P2P1P/2RK4 w - -","e7d8","win",1],
+["rn1qkbnr/p1ppppp1/7p/PB6/3Pb3/4P3/1PP2PPP/RNBQK1NR b KQkq -","e4g2","win",1],
+["r3k2r/1p1bq1p1/2Np1n1p/p7/Q3pp2/1PP1P2P/P4PP1/R1B1KB1R w KQkq -","c6e7","win",1],
+["8/3P1p2/4k2p/p1n3P1/r1P5/7P/8/3R2K1 b - -","c5d7","win",1],
+["3r4/p1Q3bp/1p1q4/5p2/4nk2/1PP5/P5P1/R3KN1R w Q -","c7g7","win",1],
+["7r/p1pkbpp1/2n4p/8/1P1p3P/1b3Nq1/2Q1P1P1/2RK1B1R b - -","b3c2","win",1],
+["r3kb1r/p1pp1p1p/b1n5/1p1Q2B1/1P2P1nq/P7/1NP2P1P/R3KBNR b KQkq -","h4f2","win",1],
+["1q3rk1/1pp1n2p/4bp2/rN1pp3/P5P1/3PPN2/2n1BPP1/R1BK2R1 b - -","c2a1","win",1],
+["5b1r/5pp1/2k2q2/1pp1pPB1/4P3/3P4/2P2KQP/7R w - -","g5f6","win",1],
+["1r6/4n3/1p2p1kp/2q5/5QP1/p6N/P1P1PP1P/R5K1 w - -","f4b8","win",1],
+["r1bqk1nr/pppp1p1p/4p1p1/8/3P4/5N2/PPn1PPPP/RNBK1B1R b kq -","c2a1","win",1],
+["rnq1k2r/1p3p2/2p1p1pp/p2pQ3/3PP2P/2b3PN/R1PB1P2/4K2R w Kkq -","e5h8","win",1],
+["1R5r/r1pkbp1p/2p3p1/q7/p1PP4/4B3/P4PPP/3QR1K1 w - -","b8h8","win",1],
+["r3brk1/NB3ppp/1p2p3/7n/1P6/5K1P/P1P5/4R3 b - -","a8a7","win",1],
+["r4k1r/pp3pp1/8/4p2p/P1P1p1b1/5P2/2QP4/1R2K1Nq b - -","h1g1 e1e2 g4f3","m2",2],
+["8/k1p2p2/4p3/p6p/8/2p5/P1P2rrP/5R1K b - -","g2h2 h1g1 f2g2","m2",2],
+["6k1/1p4p1/6P1/5P2/5P2/8/p1pr4/R3K1Nr b - -","d2g2 f5f6 h1g1","m2",2],
+["1r5r/p1p1k1pN/4p3/P6q/3P1p2/2KB4/2Q3P1/8 b - -","h5a5 c3c4 a5b4","m2",2],
+["7k/p3R3/4p3/7N/1p3P2/8/PP5K/8 w - -","h5f6 b4b3 e7h7","m2",2],
+["rn2k2r/pp3pp1/2p2n2/4p2P/4q1p1/1P6/2P3P1/R2Q1BKR b kq -","e4e3 g1h2 h8h5","m2",2],
+["3r4/1pp2ppk/p7/P1P1p2n/1n2P3/5PpP/4N1B1/4K1R1 b - -","b4c2 e1f1 d8d1","m2",2],
+["1Qbk1b2/2p3rp/3pBpqp/8/4P3/PP4P1/2P2P1P/R2R2K1 w - -","b8c8 d8e7 c8d7","m2",2],
+["4kb2/pp2nppr/4p3/1p1nNP1p/3P4/P2P4/QK1N1qPP/R4BR1 b - -","f2d2 b2b3 d2c3","m2",2],
+["r3k2r/1bP2p2/3Bp1p1/2NP3p/pPPb2n1/R2B2P1/1P2QP1P/4K1R1 w - -","e2e6 f7e6 d3g6","m2",2],
+["r1bqk2r/ppppnp1p/2n1p3/8/3P2N1/P1P5/P1Q1PPPP/R1B1KB1R w KQkq -","g4f6 e8f8 c1h6","m2",2],
+["2bk3r/3p2bp/1N2p1p1/p1p2P2/2Pn2qp/1P1PKR2/P4PP1/1R1Q1B2 b - -","g7h6 f3f4 g4f4","m2",2],
+["2krr3/1b3pB1/p7/5qNp/P7/N3Q3/1P3PPP/5K1R b - -","d8d1 f1e2 f5d3","m2",2],
+["6k1/1p3p2/5Bp1/p1r2b2/4pP1p/P3P2P/1PPR1KP1/8 w - -","d2d8 g8h7 d8h8","m2",2],
+["3r4/1kp1N1p1/1p4P1/3N3r/2Q4P/5PK1/P1P5/8 w - -","c4c7 b7a6 c7b6","m2",2],
+["2b2k2/4Nppp/p7/1p2r2P/2r1p2q/4P1N1/P2RPKP1/3Q1B2 w - -","d2d8 f8e7 d1d6","m2",2],
+["3k1b2/2N4Q/2n2p2/6pp/7P/8/4B3/4K3 w - -","c7e6 d8e8 e2h5","m2",2],
+["r6r/ppp1k1pp/5p2/4p2B/Q2q3P/3b4/1PnK1PP1/R1B4R b - -","d3c4 d2c2 d4d3","m2",2],
+["3r2k1/1rp5/p5pp/1b3p2/1R2n2P/5Nb1/P5R1/6K1 b - -","d8d1 f3e1 d1e1","m2",2],
+["2kr1r2/1pp2p2/5n2/2P3p1/Q1B1p1p1/P3PqP1/R4P1n/2B1K3 b - -","f3h1 e1e2 h1f1","m2",2],
+["rn3bn1/5ppr/p2pkq2/R1pN2p1/4PB1P/6P1/1PP1QP2/4K2R w K -","e2g4 f6f5 g4f5","m2",2],
+["3R4/k6p/1p3R1p/p1pp3r/P7/2PPb3/1P4K1/8 w - -","f6f7 a7a6 d8a8","m2",2],
+["r1bqkb1r/pppn4/5pp1/3Bp2p/PP1PP1n1/NQP2N2/5PPP/R1B2RK1 w kq -","d5f7 e8e7 b3e6","m2",2],
+["r4r2/7k/3p2p1/p2P3p/1p3B2/7R/RPq2b2/K7 b - -","c2d1 f4c1 d1c1","m2",2],
+["8/qp3Qpk/pb5p/4P2P/1P1P1P2/6r1/4K3/3R2R1 w - -","g1g3 b6d4 f7g7","m2",2],
+["r7/p5P1/1r1pb3/K2k2P1/1n1p2B1/5p2/8/B1R5 b - -","b6a6 a5b4 a8b8","m2",2],
+["r1b2n2/p2k2pr/p2b4/2B2p1p/2P4P/8/PP3PP1/R2QKB1R w KQ -","d1d6 d7e8 d6e7","m2",2],
+["1n2k3/1p3p2/1pp1bp2/4r3/1b4pP/3R4/r3PPBR/5KN1 b - -","a2a1 d3d1 a1d1","m2",2],
+["2bk4/1pppbQp1/6rr/4P2p/p2P4/2P5/PP3PPP/2KR3R w - -","f7g8 e7f8 g8f8","m2",2],
+["r7/5pp1/3p2k1/2p2R2/4P3/1B4P1/1PPK1P1P/8 w - -","b3f7 g6h7 f5h5","m2",2],
+["4Qbk1/5np1/p1p5/4P1N1/8/P7/1P2KP2/8 w - -","e8f7 g8h8 f7f8","m2",2],
+["6kr/3q1pp1/p6p/1pb4P/2r1pP2/P5P1/2PBK3/N1Q1R3 b - -","d7g4 e2f1 g4f3","m2",2],
+["r3kr2/nppb3p/p4p1P/3p2p1/P2PpP2/2P1PqP1/RBP1N3/3QR1K1 b - -","d7h3 d1d2 f3g2","m2",2],
+["2r1k1bQ/pp2n3/7p/4Pp2/8/4P3/q1PK1P1P/6RR b - -","c8c2 d2d3 a2c4","m2",2],
+["6nr/n5Q1/r4p2/p1qk3p/3B3P/1P3NPR/3NPP2/5K2 w - -","g7d7 c5d6 e2e4","m2",2],
+["3rkb2/6p1/1Qb1p3/2p1P1Rp/P1P1r2P/8/R4B2/7K b - -","e4h4 h1g1 h4h1","m2",2],
+["6kr/1p1b1p2/p1n2p2/b1P1p1Np/2B5/8/1BQP1K2/8 w - -","c2g6 g8f8 g6f7","m2",2],
+["8/2Q5/5p2/p6k/2Pb3p/3KP2P/P4PP1/7R w - -","c7h7 h5g5 f2f4","m2",2],
+["R4Bk1/5p1p/8/6p1/8/6P1/5P1K/1r6 w - -","f8h6 b1b8 a8b8","m2",2],
+["1q4k1/1pp3rp/4np2/3B4/4r3/7b/5K1N/6R1 b - -","b8a7 f2f3 a7e3","m2",2],
+["r6r/pppk1p2/2npb2p/8/P2pP1PR/P4N2/1q3Q2/4KB2 b - -","b2c1 e1e2 e6c4","m2",2],
+["r5kr/2p3p1/pp5p/3p3P/P2n4/1PN1Q1q1/2PP4/2RR1K2 b - -","a8f8 e3f4 f8f4","m2",2],
+["r1bk1b1Q/1pp2pr1/4qp2/1BPp1p2/P2P3N/P1R1P3/3N2PP/5RK1 w - -","h8f8 e6e8 f8e8","m2",2],
+["r1b1QB2/p4p1k/n3p1p1/3rP1Pp/3P3P/3K4/1RP3P1/5B2 w - -","e8f7 h7h8 f7g7","m2",2],
+["1rRq3r/4kpbp/p1Q3p1/3np1P1/5P2/1N2B3/1P2NK2/6R1 w - -","e3c5 d8d6 c6d6","m2",2],
+["3rkb1r/1p3pp1/p3b3/6Q1/3qPB1P/3N4/P2K4/4R3 b k -","d4d3 d2c1 f8a3","m2",2],
+["r1b3nr/ppp3k1/2n4p/2bqp2Q/7P/P7/1PPPKpP1/RNB2B1R b - -","d5e4 e2d1 e4e1","m2",2],
+["7r/3q2bk/2p1p2p/1n1pPp1N/3P2QN/2P4R/2r2PP1/4R1K1 w - f6","h5f6 g7f6 g4g6","m2",2],
+["3rk2r/pppb1ppp/8/2QPp3/3P4/2N1P1PN/P3KP1n/n1B2B1q b k -","h1f1 e2d2 h2f3","m2",2],
+["1n5k/5K2/8/3p1R2/2p4P/4q1P1/R2N4/2q5 w - -","f5h5 e3h6 h5h6","m2",2],
+["4rb2/Bqp2b1r/p3k2p/6p1/P2Q4/1PN1P2P/2P5/5RK1 w - -","f1f6 e6e7 a7c5","m2",2],
+["r7/4k3/1R4P1/B7/P3P3/4K2P/5P2/3R4 w - -","a5b4 e7e8 b6e6","m2",2],
+["8/7p/4N1k1/8/2N3PB/P7/1PP5/2K5 w - -","c4e5 g6h6 h4g5","m2",2],
+["3k3r/2p2pp1/rnB5/2b2P2/p6P/P1K5/4Rn2/2B1R3 w - -","e2e8 h8e8 e1e8","m2",2],
+["2r2r2/ppp1pp2/2qk3b/3n2pp/4Q3/1P5P/P3PPP1/2BRKB1R w K -","c1a3 d6d7 e4e7","m2",2],
+["8/2p2p1k/6n1/3bp3/6p1/6P1/r4P2/4K3 b - -","d5f3 e1f1 a2a1","m2",2],
+["7r/4Q2k/7p/pp6/2qp2PP/8/P1Pp1P2/2R3K1 b - -","h7g8","def",1],
+["2b3k1/4Nppp/p7/1p2r2P/2r1p2q/4P1N1/P2RPKP1/3Q1B2 b - -","h4e7","def",1],
+["4kb1r/rp2ppp1/3q3p/p2p4/1P1PnN1P/1bB1P1P1/1P1KBP2/R1Q4R w k -","d2e1","def",2],
+["2kB4/p1p2p1p/p3P3/2b2P1P/2b1P1p1/8/PP3rK1/R6R w - -","g2g3","def",2],
+["1k3r2/2p3pp/3bp3/p7/Pp1Pp3/4Pq2/1PPB2Q1/RN2K3 w - -","g2f3","def",1],
+["rnbqkb1r/ppppp1pp/7n/5pNQ/4P3/3P4/PPP2PPP/RNB1KB1R b KQ -","g7g6","def",2],
+["3k1b1r/1pQ3p1/rn1p1p1B/8/p3P1P1/P1N5/1R3P2/4K1R1 b - -","d8c7","def",1],
+["r5kr/1p3ppp/3pb3/p3p2q/P1N1PbP1/3B4/RPP2P1P/4R1K1 w - -","g4h5","def",1],
+["5kr1/1pp1p1bp/3rb2B/3p4/5q2/2N2P2/PPP3P1/2KR3R w - -","h6f4","def",1],
+["4rq1r/3k1p2/1pp3p1/p4b1p/2p4P/P4RP1/1P3K2/3N3R w - -","h1e1","def",2],
+["1r4k1/1p3p2/4p2p/p1B5/5P1P/P5P1/1KPP1q2/8 w - -","c5f2","def",1],
+["2rk3n/8/4b3/P1p3P1/R3p3/2PQ4/1B1P4/7K b - -","e4d3","def",1],
+["8/2b5/3pkp2/1n2p3/4P1P1/5K2/1B6/4q2R w - -","h1e1","def",1],
+["8/8/5k1p/R7/1p1r1p2/1bB2P1P/6PR/4K3 b - -","b4c3","def",1],
+["r3k2r/ppp1bp1p/4b2p/1q2n3/4B1P1/N1P5/PP3P1P/R3K1NR w KQkq -","a3b5","def",1],
+["r3r2k/p1n2p1b/2p5/1p1p1Q2/P2Pp2P/2B5/1PP2PB1/R4K1R b - -","h7f5","def",1],
+["3r1rk1/1ppb1pp1/p2Q3p/8/4pP2/P1B1P2P/1PP3P1/R3R1K1 b - -","c7d6","def",1],
+["6nr/1p1q2kp/1N3p2/p7/P1B3p1/1P2p3/2n1K1PP/6NR w - -","b6d7","def",1],
+["rnb1k1nr/pppp1ppp/4p3/6P1/3PPq2/3K1P1N/PPP5/RN3B1R w kq -","h3f4","def",1],
+["3r2k1/5ppp/1p3n2/p5B1/P2q4/2P3P1/1P3P2/R5K1 w - -","c3d4","def",1],
+["1r4k1/1p3p2/p7/8/2RRB3/P1P5/1PP1bP2/1K4r1 w - -","b1a2","def",1],
+["r5k1/2pbnpp1/pp1bp3/3p3r/1P1P3p/N2qPN1P/PRPB1PP1/2R3K1 w - -","c2d3","def",1],
+["r1b4r/1p1pk3/p2pp2p/1P1P2pP/P1Q2p2/5P2/R1P1N1P1/4K2R b - -","a8a7","def",2],
+["r3k2r/2p1pp1p/2P2n2/p7/1P2QP1R/2p5/P1P1B1P1/2R2K2 b kq -","f6e4","def",1],
+["6k1/5pb1/1p1p4/4p3/P1PpP2p/3PQ2P/8/4B1K1 b - -","d4e3","def",1],
+["r3k2r/ppp1bp1p/4b2p/qQ2n3/4B1P1/N1P5/PP3P1P/R3K1NR b KQkq -","a5b5","def",1],
+["r1r5/pp3ppk/7p/3p1P2/nqpPp1P1/P3P2P/1PP1N2R/R5K1 w - -","a3b4","def",1],
+["1kr3r1/p1p2Rbp/Qpn1q1p1/3Bp3/2N3P1/3PB3/PP2P2P/3R2K1 b - -","e6d5","def",1],
+["r1bqk2r/1pp2p2/p1np1B1p/4p3/2P5/3BPP2/PP3NPP/R2QK2R b KQkq -","d8f6","def",1],
+["r1b1k2r/ppp2p1p/n3p3/5pq1/1b1p4/N2P1NPB/PPP1PP1P/1R3K1R w kq -","f3g5","def",1],
+["2r1kb1r/2p2pp1/p1np4/1p4Pp/1P2Pp2/N1BK1b2/P1PPB1q1/1R1Q3R w k -","e2f3","def",1],
+["4k3/rppn2p1/6q1/2P1N3/6br/3PP3/1P4BP/5RKR w - -","e5g6","def",1],
+["1r2kb1r/ppp2ppp/3p4/3p1b2/8/2PPPn2/PP1K1PPP/RN3BR1 w k -","g2f3","def",1],
+["r1b1kbnr/1p2pppp/1qnN4/p1pP4/6P1/8/PPP1PP1P/R1BQKBNR b KQkq -","e7d6","def",1],
+["r4k2/4b1p1/4p3/1pp4r/p1QpPP1p/P2R4/1qP2NPP/3R2K1 w - -","c4e6","def",1],
+["5k2/6p1/pbp5/3p1p1p/PP1P1P1P/4PNP1/7R/5K2 b - -","f8g8","def",1],
+["rn2k2r/pp2ppb1/2p3pp/3p4/Pq2nPbP/3BP1Q1/2PPN3/R1B2KNR w - -","g3g4","def",1],
+["3R4/8/8/8/4k3/8/p5r1/3K4 w - -","d8e8","def",1],
+["7k/2b3p1/p1p5/3p1p1p/PP1P1P1P/4PNP1/5K1R/8 b - -","c7b6","def",1],
+["5k2/5pn1/1p6/p1r1p3/P1P3R1/KP2qP2/3p4/5Q2 w - -","a3b2","def",1],
+["3R4/5P1p/1pk2P1p/p1pp4/P7/2PP1r2/1P4Kb/8 b - -","f3f6","def",1],
+["3k4/6p1/p1R5/b2p1p1p/3P1P1P/3KP1P1/7N/8 b - -","d8e7","def",1],
+["8/4Pqpk/5n1p/1p5P/1Q2p1P1/2P1P3/r7/2B2KR1 w - -","f1e1","def",1],
+["r1b1k2r/pp1p2pp/5P2/3P4/4pB2/1q6/1PKbP2P/3R1BNR w kq -","c2b3","def",1],
+["6r1/2p2kp1/1p2p2p/p1b1Pp2/3N1B2/P5N1/R3RPPP/3r2K1 w - -","g3f1","def",2],
+["r3k3/3p1p1r/1p5p/8/Pp1QbPp1/2n3P1/2P2P1P/R5K1 b q -","c3e2 g1f1 e2d4","fork",2],
+["8/5k1p/7p/4QP2/1KP5/P3P3/5n2/3q4 b - -","f2d3 b4c3 d3e5","fork",2],
+["3rk3/1q1nbp2/1p4p1/pQ4Pr/P1Np3p/1P5P/5P2/R1BKR3 w - -","c4d6 e8f8 d6b7","fork",2],
+["r1b1nb1k/1p1p2p1/p2P3r/8/3Q4/2N3P1/PPP4P/5RK1 w - -","f1f8 h8h7 d4e4","fork",2],
+["q3kbn1/2pb1p2/B2p2pr/pN5p/3P4/BP6/P1P1NPPP/R2R2K1 w - -","b5c7 e8e7 c7a8","fork",2],
+["1r2k1r1/pb4p1/p1pq3p/4p3/4P3/2PP4/P4Q1P/R4RK1 w - -","f2f7 e8d8 f7g8","fork",2],
+["2b1k1r1/rpp2p2/2n1pqp1/p6p/P3p3/NP2P2N/2PPKP1P/1R2Q2R b - -","f6f3 e2f1 f3h3","fork",2],
+["r1bk1bnr/pp1ppp1p/n1p5/4q1N1/7P/3P2PR/PPP1PPB1/R1BQK3 w Q -","g5f7 d8e8 f7e5","fork",2],
+["r1b1k1nr/ppp1p1b1/nq3ppp/3Q4/2BPPP2/2P2N2/PP1N1KPP/R1B4R w kq -","d5f7 e8d8 f7g7","fork",2],
+["r6k/p1p2p1p/1pN2p2/4p3/1PPP1q2/4Q3/P4P2/3R2K1 b - -","f4g4 g1f1 g4d1","fork",2],
+["r3kbn1/pp1b1p1r/n2p4/1Q5p/4p3/1P6/PBPP1P1P/R3K1NR w KQq -","b5b7 a8c8 b7e4","fork",2],
+["3q2r1/p1r1k1bp/3ppnpn/1p1p2N1/1P1P2p1/P3PP1P/1B4KQ/R5RB b - -","c7c2 g2f1 c2h2","fork",2],
+["3k4/2p5/7p/2p1R3/nn5p/3P4/P4K2/8 b - -","b4d3","fork",1],
+["r1b1q1kr/1pnp1ppp/p2b4/2p1p1PP/3nP3/PPN1Q2N/2PPBP2/R1B1K2R b Q -","d4c2","fork",1],
+["r1b1kb1r/np2pp2/7p/p1p5/PnN4q/3PQ2P/1P2PPP1/R3KB1R b KQkq -","b4c2 e1d2 c2e3","fork",2],
+["1n2k2r/1r1qn3/p2b1p2/1ppNp1p1/4P1b1/PP1B4/RBPN1P1p/2K1QR2 w k -","d5f6 e8f7 f6d7","fork",2],
+["r2r4/pb1q1p1k/n2Bp1p1/1p2P1Pp/3PN2P/2QK4/R1P3P1/5B2 w - -","e4f6 h7g7 f6d7","fork",2],
+["r1b1kb1r/ppqppppp/5n2/8/Pn2P3/2N1QP2/1PP3PP/R1B1KBNR b KQkq -","b4c2","fork",1],
+["r1b4r/ppnpk2p/6pB/8/2PPp2q/2P4P/P2Q1PP1/R3KB1R w KQ -","h6g5 h4g5 d2g5","fork",2],
+["4r2k/1ppb2pp/p4n2/P1qp1p2/7P/1P1BPQP1/2n3K1/1N3N1R b - -","c2e1 g2f2 e1f3","fork",2],
+["r1k2b1r/1n3p1p/1q1p1B1p/1BpNp3/4P3/8/PPP2PPP/1R1R2K1 w - -","d5b6","fork",1],
+["1r3bn1/ppp1q3/8/3Bk1r1/5p2/P3P2P/1PP2P2/RNBQ1K2 w - -","e3f4","fork",1],
+["r1bqkbnr/pppp1p1p/4p1p1/Q2n4/3P4/8/PPP1PPPP/RNB1KBNR b KQkq -","f8b4 a5b4 d5b4","fork",2],
+["3q1rk1/2p3p1/rp3p2/p4p1Q/2p2P1P/P7/P3K3/1RB2N2 b - -","d8d3 e2f2 d3b1","fork",2],
+["r3kbn1/pp3p1r/n2p4/1p3b1p/4p3/1P6/PBPPQP1P/R3K1NR w KQq -","e2b5","fork",1],
+["8/5pk1/4p1p1/3pP1Pp/p1p4q/P1P2P2/3R2B1/6K1 b - -","h4e1","fork",1],
+["6k1/p1pn1r2/1p2B2Q/8/3Pp2P/2Pb2b1/6K1/4r2R w - -","h6g6","fork",1],
+["8/2r3p1/2b3kp/2Q1p1q1/p2pP3/P2P1R2/3N4/3K4 w - -","c5d6 g6h7 d6c7","fork",2],
+["r1bqk1nr/p1pp1ppp/2n5/1P2p3/7b/5PP1/1PPPP2R/RNBQKBN1 b Qkq -","h4g3","fork",1],
+["3r4/p1p3bp/1pQ5/5p2/4nk2/qPP5/P5P1/R3KN1R w Q -","c6c7","fork",1],
+["2k2bn1/r1pqpr2/1pn4p/p2pP1p1/3N2P1/5NR1/PPPP1P2/1RBQK3 w - -","e5e6 d7d6 e6f7","fork",2],
+["rn1qkb1r/1bpppppp/1p6/1N6/p2P1BnP/5N2/PPP1PPP1/R2QKB1R w KQkq -","b5c7 d8c7 f4c7","fork",2],
+["r1bqk1nr/pppp1p1p/4p1p1/8/1n1P4/5N2/PPP1PPPP/RNB1KB1R b KQkq -","b4c2 e1d1 c2a1","fork",2],
+["2bk1b1r/1p3p2/3N1p2/2pP2pp/2N1P1n1/1P6/P1P2PPP/R3K2R w Q -","d6f7 d8c7 f7h8","fork",2],
+["r1b1kb2/pp4pr/q2P2n1/1Np2p1p/2P4P/8/PP1B1PP1/R2QKB1R w KQq -","b5c7 e8f7 c7a6","fork",2],
+["r1bqkbnr/1ppp3p/p3ppp1/8/1n2P3/2N2Q2/PPPP1PPP/R1B1KBNR b KQkq -","b4c2 e1d1 c2a1","fork",2],
+["r1bk1bnr/ppNp2pp/8/4n1q1/2B1P3/2N3P1/PPP4P/R2QK2R w KQ -","c7e6 d8e8 e6g5","fork",2],
+["5r2/2pk1p2/1q3Q2/4R3/1p6/3P4/PPP3KP/8 w - -","f6e7 d7c6 e7f8","fork",2],
+["r1b1k2r/ppp1qpp1/3b1n2/6N1/8/2Nn4/PPPB1P1p/RQ1K1B1R b kq -","d3f2 d1c1 f2h1","fork",2],
+["rnbqkbr1/p2p1ppp/2p5/1P2p3/6n1/2RP4/1PPKPPPP/1NBQ1BNR b q -","g4f2","fork",1],
+["5k1r/p1pqpp2/P4bn1/1Q1p3p/Rp1PB1p1/5P2/1PPBK3/6NR b - -","d7b5","fork",1],
+["r2qkbnr/2pbppp1/8/p1Q1n2p/Pp4P1/4PP2/RP1PN2P/1NB1KB1R b kq -","e5d3 e1d1 d3c5","fork",2],
+["rnb1kbnr/1pp2ppp/p2p4/3Np2P/qP6/4PB2/P1PP1P2/R1BQK1NR w KQkq -","d5c7 e8d8 c7a8","fork",2],
+["2b1k2r/1pp2ppp/r3pn2/p2p4/P2PPN1q/3K1Q1N/2P2PPP/5B1R b k -","d5e4 f3e4 f6e4","fork",2],
+["rnb2rk1/1ppp1p2/4p1p1/pP5p/3Pn3/q1NQPN2/P1P2PPP/1K1R1B1R b - -","e4c3 d3c3 a3c3","fork",2],
+["r1bk2nr/pppp4/2n3p1/2bNp3/4P3/1P1K1P2/P1PP1q1P/R1BQ1BNR b - -","f2d4","fork",2],
+["rnb1kbnr/pppp2p1/5p2/8/1q1P2Q1/2N1B2N/PPP2P1P/R3KB1R b KQkq -","b4b2 a1c1 b2c3","fork",2],
+["r6r/ppp1k1pp/5p2/4p2B/Qn1q3P/3b4/1P3PP1/R1B1K2R b - -","b4c2","fork",2],
+["rn3bn1/4kppr/p2pPq1p/R1p5/4PB1P/2N2NP1/1PP1QP2/4K2R w K -","c3d5 e7d8 d5f6","fork",2],
+["r3k3/1pp2prB/p1n1bq1p/2Ppp3/5P2/4P1N1/PP1Q2PP/R4RK1 w - -","g3h5","fork",2],
+["r3kb1r/pp2pp1p/2n2np1/3q1b2/7P/N4Q2/PP1P1PPR/R1B1KBN1 b Qkq -","d5e5 f3e3 e5h2","fork",2],
+["r3kbnr/pbpp1ppp/Bp3q2/4p3/8/N3PNP1/PPPP1P1P/R1BQK2R b KQkq -","b7f3","fork",1],
+["rnb1kb1r/p3pppp/2p4n/3N2B1/p7/3p1NP1/PP2PP1P/R3KB1R w KQkq -","d5c7 e8d8 c7a8","fork",2],
+["rn1qk1nr/1p2ppbp/2p5/p2N2P1/3P1Bb1/6P1/PPP1P1BP/R2QK1NR w KQkq -","d5c7","fork",2],
+["Q1bqr3/2p1k1p1/p2b1n2/3pNp1p/1P3P2/P2P1N1P/4P1P1/2B1KB1R w K -","e5c6","fork",2],
+["r4b1r/1qk4p/1p1p1p1p/p1pb2P1/P5QP/3P1N1B/1PP2P2/3RR2K b - -","d5f3 h3g2 f3g4","fork",2],
+["r3k2r/1pp2ppp/p3q3/3nPb2/8/3n4/PB1QNPPP/2RK1B1R b kq -","d3f2 d1e1 f2h1","fork",2],
+["6k1/p1pn4/1p5Q/8/3Pp1BP/2Pb2b1/6K1/4rr1R w - -","g4e6 f1f7 h6g6","fork",2],
+["r7/3k1n1n/8/3p1p2/5P2/1PB2K1B/p1P5/4R3 w - -","h3f5","fork",1],
+["1r1qk2r/p1p5/2n2npp/3pp3/1bBP2p1/2P1P2P/P3QP2/R1B1K1NR b Qk -","b4c3","fork",1],
+["r1k5/pr6/R1npb1p1/2q1p1Pp/2P4P/1PQPnP2/K5P1/B4B1R b - -","c6b4 a2b1 b4a6","fork",2],
+["1rbk3r/3nq2p/4pnp1/4N3/2BQ4/2P5/R2N1PPP/6KR w - -","e5c6 d8e8 c6e7","fork",2],
+["rnbqkb2/p2p1ppr/1p1Ppn2/1N6/2P4p/4BN1P/P1P1PPP1/R2QKB1R w KQq -","b5c7 d8c7 d6c7","fork",2],
+["4k1r1/pp4p1/3B1pb1/7p/P1r1PP2/3R2PP/2P3K1/5R2 b - -","g6e4","fork",1],
+["2bqkb1r/2p3pp/prn5/3pppN1/Q2P2n1/2P5/4PPPP/RNBK1B1R b k -","g4f2","fork",1],
+["3r4/5Bp1/1p1B4/p3p1k1/3P4/7b/2P2P1P/2RK4 w - -","d6e7 g5f5 e7d8","fork",2],
+["r1b1kb1r/pppp1ppp/2n1pn1q/1N6/7P/2N1P3/PPPP1PP1/R1BQKB1R w KQkq -","b5c7 e8d8 c7a8","fork",2],
+["2r1kbn1/pQ1b1p1r/n2p4/7p/4p3/1P6/PBPP1P1P/R3K1NR w KQ -","b7e4 g8e7 e4h7","fork",2],
+["r1b1kb1r/p2n1p2/6qp/3N4/3P1BP1/4pP1P/1PP1P1B1/R2QK2R w KQkq -","d5c7 e8d8 c7a8","fork",2],
+["r1bqk1nr/1p5p/5pp1/pN1p4/Pn1pPQ2/1P6/2P2PPP/R3KBNR b KQkq -","b4c2 e1d2 c2a1","fork",2],
+["r3k2r/ppp2p1p/4p1p1/3p4/2bP4/4PqP1/n4P2/1N2K1R1 b kq -","f3e2","m1",1],
+["5b1r/2p2ppp/p1kp4/3p4/8/3bPP2/P1q2P1P/4KBR1 b - -","c2c1","m1",1],
+["8/k1p2p2/4p3/p6p/8/2p5/P1P2r1r/5RK1 b - -","f2g2","m1",1],
+["rnb2k1r/ppp2ppp/2n1q3/8/5P2/2BQbNP1/PPP1B1KP/R6R b - -","e6h3","m1",1],
+["n1b1k1rQ/1p1p1p2/q2PpB2/p1p5/P1P2P1p/bP2P2P/6P1/3RKB1R w K -","h8g8","m1",1],
+["r2qkb1r/2p1ppp1/8/p7/Pp1Pn3/1P2PNn1/R7/1NB2bK1 b kq -","h8h1","m1",1],
+["r3k2r/1pp1qppp/8/p2p4/1P3P1P/1P3b2/1BPNB2n/1R1QK3 b kq -","e7h4","m1",1],
+["2Q2b2/2p1k1rp/3pBpqp/8/4P3/PP4P1/2P2P1P/R2R2K1 w - -","c8d7","m1",1],
+["4kbn1/1Qp1ppp1/8/pN2n2q/8/P1PP4/1P3PP1/R1B1KB2 w Q -","b7c8","m1",1],
+["4kb2/pp2nppr/4p3/1p1nNP1p/3P4/PK1P4/Q2q2PP/R4BR1 b - -","d2c3","m1",1],
+["4k2r/1pp2ppp/8/1Nb1p3/P7/1P5P/3PKnP1/2q5 b k -","c1d1","m1",1],
+["2b1k1r1/rpp2p2/4p1p1/p3n2p/P3p3/NP2P2q/2PP1P1P/R3Q1KR b - -","e5f3","m1",1],
+["r3k2r/1bP5/3Bp1p1/2NP3p/pPPb2n1/R2B2P1/1P3P1P/4K1R1 w - -","d3g6","m1",1],
+["b4k2/3Qp1b1/n2pP1pn/3P1p1p/1Pq5/P1N5/3R1PPP/1R5K w - -","d7d8","m1",1],
+["r1bq1k1r/ppppnp1p/2n1pN2/8/3P4/P1P5/P1Q1PPPP/R1B1KB1R w KQ -","c1h6","m1",1],
+["8/7p/p4nr1/1p3p2/7R/3bk3/8/4K3 b - -","g6g1","m1",1],
+["4rk1r/ppp2pp1/8/3p3p/1n1Pb3/P3PqPP/1P1R1PR1/1NK2B2 b - -","b4a2","m1",1],
+["4r3/8/3k2p1/p1p2p1p/Ppp1bR1P/6P1/1P5K/3r4 b - -","d1h1","m1",1],
+["3R4/1p3p1k/5Bp1/p1r2b2/4pP1p/P3P2P/1PP2KP1/8 w - -","d8h8","m1",1],
+["2bR4/4kppp/p7/1p2r2P/2r1p2q/4P1N1/P3PKP1/3Q1B2 w - -","d1d6","m1",1],
+["r6r/ppp1k1pp/5p2/4p2B/Q1bq3P/8/1PK2PP1/R1B4R b - -","d4d3","m1",1],
+["2k2bnr/1p2p3/5qpp/BQ1P1p2/5PnP/P1N5/1PP3P1/R4RK1 w - -","b5e8","m1",1],
+["2Q2b2/2p1kp2/1Nnp3r/p3pp1p/3P4/P3PPPq/1PP2K1P/1RB4R w - -","b6d5","m1",1],
+["8/6pk/7p/1b2pR2/p2pP1q1/P7/8/2Q1KN2 b - -","g4e2","m1",1],
+["r3kb1r/ppp1p2p/2n1pn2/4N3/2PqpP1P/P5p1/1P4P1/RNBQK2R b KQkq -","d4f2","m1",1],
+["r1bq2nr/1pppb1kp/n7/p3P3/2BPP3/5Q2/PPP3PP/RNB1N1K1 w - -","f3f7","m1",1],
+["6k1/1rp5/p5pp/1b3p2/1R2n2P/6b1/P5R1/3rN1K1 b - -","d1e1","m1",1],
+["1Q3bnr/1N1bkp2/r3p2p/8/3P3p/PP2PN2/2P2PP1/R3K2R w Q -","b8d8","m1",1],
+["r5k1/1pp1n1pp/4b3/8/pP2P3/P1bPK1P1/2P2rNP/qN1Q1B1R b - -","c3d4","m1",1],
+["3rkb2/1pQ2pr1/p2P2p1/3P4/2P1P2p/Pb2qp1P/3RN1P1/4KB1R b K -","f3f2","m1",1],
+["3k1b2/2p3p1/p1P3n1/3Npr2/2p5/5N2/P1PP1PP1/1R3K2 w - -","b1b8","m1",1],
+["3r4/6Qp/pp1q4/5p2/4nk2/1PP5/P5P1/R3KN1R w Q -","h1h4","m1",1],
+["r1q2kr1/n1p3b1/1p1pPp2/p3p2Q/P1B1R3/2N3B1/1PP2PPP/1R4K1 w - -","h5f7","m1",1],
+["rn3bn1/5ppr/p2pk3/R1pN1qp1/4PBQP/6P1/1PP2P2/4K2R w K -","g4f5","m1",1],
+["3R4/5R1p/kp5p/p1pp3r/P7/2PPb3/1P4K1/8 w - -","d8a8","m1",1],
+["3k4/1P6/3pK1p1/5p1p/5P1P/5PP1/6B1/8 w - -","b7b8q","m1",1],
+["r1bq1b1r/pppnkB2/5pp1/4p2p/PP1PP1n1/NQP2N2/5PPP/R1B2RK1 w - -","b3e6","m1",1],
+["4k3/pp6/2p1Npp1/4n3/4P2P/3q4/PP3PR1/4K3 b - -","e5f3","m1",1],
+["3K4/5p2/3k2p1/7p/1r6/1P6/2P5/2b5 b - -","b4b8","m1",1],
+["r1b1k2r/ppp2p1p/1b5p/4P3/1P4P1/2P5/P4q1P/R1QK3R b kq -","c8g4","m1",1],
+["rnbq1k1r/1p1p1ppp/2pN1n2/4p3/1p6/1Q1PBPP1/PP2P2P/R3KBNR w KQ -","b3f7","m1",1],
+["r1bqkb1r/2ppnn1p/pp4p1/4p1N1/2B1P3/2N5/PPP2PPP/R1B2RK1 w - -","c4f7","m1",1],
+["r1q2rk1/1pp3pp/p2b4/P7/2p4P/2NnP1p1/1P1BK2Q/1R3B1R b - -","c8g4","m1",1],
+["r7/p5P1/r2pb3/3k2P1/1K1p2B1/5p2/8/B1R5 b - -","a8b8","m1",1],
+["1n2k3/1p3p2/1pp1bp2/4r3/1b4pP/8/4PPBR/r2R1KN1 b - -","a1d1","m1",1],
+["N2k2r1/p2bnp1p/1p6/8/3QP3/7N/PPP1PPPP/3RKB1R w K -","d4d7","m1",1],
+["5k2/1p6/p4p1p/3Nnb2/P4K2/1P4r1/1Pr5/8 b - -","g3f3","m1",1],
+["5b2/Q5p1/3p4/1kpP1qPN/1np5/2B1p3/8/3BK3 w - -","d1a4","m1",1],
+["2bk1bQ1/1ppp2p1/6rr/4P2p/p2P4/2P5/PP3PPP/2KR3R w - -","g8f8","m1",1],
+["r7/5Bpk/3p4/2p2R2/4P3/6P1/1PPK1P1P/8 w - -","f5h5","m1",1],
+["2bq1b1r/r1pkp1pp/p1n5/1p1pQp1B/5B2/3P3P/PPP2PP1/RN2K1NR w KQ -","e5d5","m1",1],
+["r5k1/1p1b2pp/3Rpq2/8/1nr1p3/p3PN2/P1P3PP/1K1BQ1R1 b - -","f6b2","m1",1],
+["2brkbnr/4pp2/1p4pp/p2NP3/qnP2P1P/4B1P1/1PP1Q1B1/3RK1NR w Kk -","d5c7","m1",1],
+["7r/4kp2/p2bp1p1/2p4p/pr1pb2P/5NP1/3PBP2/B1K4R b - -","b4b1","m1",1],
+["4rk2/3Q4/3R3p/1p3P1q/2b2p2/5P1P/6R1/6K1 w - -","d7g7","m1",1],
+["1rb2kr1/4bpp1/pqB5/2pPp3/4P3/1PN2Q2/2P3PP/R4RK1 w - -","f3f7","m1",1],
+["6nr/n2Q4/r2q1p2/p2k3p/3B3P/1P3NPR/3NPP2/5K2 w - -","e2e4","m1",1],
+["rnb2b1r/2Bpk2p/pp2pp1n/q1pP2pQ/2P1P3/2N3PP/PP3P2/R3KBNR w KQ -","d5d6","m1",1],
+["3rkb2/6p1/1Qb1p3/2p1P1Rp/P1P4r/8/R4B2/6K1 b - -","h4h1","m1",1],
+["5b1r/Q3p2p/1pp1kn2/8/p2PPBP1/5N1P/PPP5/R3K2R w KQ -","f3g5","m1",1],
+["r1b1k1nr/p1pp1ppp/2n5/1P2p3/7q/4KP2/1PPPP3/RNBQ1BN1 b kq -","h4d4","m1",1],
+["1r3bB1/ppp1q3/3k4/3r4/5P2/P6P/1PP2P2/RNBQ1K2 w - -","d1d5","m1",1],
+["1n3r2/3n2p1/2pkp2p/3p1b1P/5P1Q/1PP1q3/6P1/5K1N b - -","f5d3","m1",1],
+["5k1r/1p1b1p2/p1n2pQ1/b1P1p1Np/2B5/8/1B1P1K2/8 w - -","g6f7","m1",1],
+["rkb5/pp1p4/7n/2Q1Pp2/P4Pp1/1B2P1P1/RPP2K1P/7R w - -","c5d6","m1",1],
+["2n5/2P4k/p4ppp/2R1p3/1P2P1KP/P1B1r3/8/8 b - -","h6h5","m1",1],
+["r1b3kr/1pq3pp/p2p1p1n/4p3/Q1PpP3/P2P3P/1P1BBPP1/R3K1R1 w - -","a4e8","m1",1],
+["Rr4k1/5p1p/7B/6p1/8/6P1/5P1K/8 w - -","a8b8","m1",1],
+["2r1kb1r/1p2nppp/n1pp4/p6q/2BP1K2/1P2B1P1/P1P2PNP/1R1Q3R b k -","h5f5","m1",1],
+["r1b2br1/p1p5/2N1kp1p/3p2p1/3PPpP1/1Q6/PPP1RP1P/R5K1 w - -","b3d5","m1",1],
+["1r1k3r/2p1n1R1/1p1pq2p/1N3p1P/pPPBnPP1/P7/3P4/R2QK3 b - -","e4c3 e1f2 c3d1","disc",2],
+["r1bqk1nr/ppp4p/2nb1p2/3Q4/3P2p1/2P5/PP1BP1PP/1R2KBNR b Kkq -","d6g3 h2g3 d8d5","disc",2],
+["5k1r/p1pqpp2/P1n2bn1/1Q1p3p/Rp1PB1p1/4PP2/1PPBK3/6NR b - -","c6d4","disc",1],
+["rn1q1b1r/pbpk1pp1/1p2pn2/3p3p/3P3Q/2N5/PPPKPPPP/R1B2BNR b - -","f6e4 h4e4 d5e4","disc",2],
+["r3r1k1/ppp1qpbp/4bnp1/8/P2N3N/3P3P/1PP2PP1/2BQK2R b - -","e6g4 d4e2 g4e2","disc",2],
+["rnb1k2r/p1p2qpp/1p3p2/1P1pPn2/2N1Q3/5N2/P1P2PPP/R1B1KB1R w KQkq d6","e5d6 f7e6 e4e6","disc",2],
+["3r2k1/p1pn4/Pp6/4pq1p/2P5/1P3P1P/1Q1KN1r1/1R3R2 b - -","d7c5 d2c3 c5a4","disc",2],
+["4rr2/2p2p1k/p1n2n2/1Pbp4/4bPPp/2P5/RP1BK1P1/5BNR b - -","e4g2 e2d1 g2h1","disc",2],
+["1nbk3r/p4pp1/qp1p4/1Np1p2p/1P4nb/P2BP2N/RBPP1PPP/3QK2R w K -","b5d6","disc",1],
+["r3k2r/pppb2pp/8/1P1P4/2PNp2q/Q3p3/P4nPP/R3KBR1 b Qkq -","f2d3","disc",2],
+["4r1k1/p3n1pq/P1pp2b1/3p4/3P1r2/2B4P/2PRQPB1/5KR1 b - -","e7f5","disc",2],
+["4rr2/2p2p1k/p1n2n2/1Pbp4/4bPPp/2P5/RP1BK3/5BNR b - -","e4h1","disc",1],
+["2krnb1r/pp2n1pp/3p4/qbpPppP1/N3P2P/PPP2P2/R1QBN3/4KBR1 w - -","c3c4 a5a6 c4b5","disc",2],
+["rnbq1bnr/1pNppk1p/2p3p1/p4p2/3P1B2/8/PPP1PPPP/R2QKBNR w KQ -","c7a8","disc",1],
+["r1b1k2r/ppp1qpp1/3b1n2/4n1N1/8/2NP4/PPPB1P1p/RQ2KB1R b Qkq -","e5d3 e1d1 d3f2","disc",2],
+["r3kb2/p3q3/n1p3p1/1p1r1b2/1P2pP2/2P3Pp/PBQNP2P/1R2K2R b - -","e4e3","disc",2],
+["r2qk1r1/1p3pb1/3pbnpp/p2pp3/P3P3/RQ1PBP1P/1PP1N1P1/5RK1 b q -","d5d4","disc",2],
+["3k1b2/p3q3/nr1pbp1r/6pP/2QPP3/4BN1P/PP1N1PKR/2R5 w - -","d4d5","disc",2],
+["2b1kbnr/1ppp1pp1/r7/p1n1p2p/P6q/2N2P1P/1PPKP1P1/R1BQ1BNR b k -","a6d6 d2e3 g7g6","pin",2],
+["1R6/5p2/6k1/6rp/3Q4/4P1P1/2r5/3b3K w - -","b8g8","pin",1],
+["2b2k1r/p1p2pb1/7p/3pp3/1P2P3/4P1R1/2PB1P1q/Q3K3 b - -","h2h1 e1e2 h1a1","pin",2],
+["1k6/1p6/3p4/3P2p1/PqP5/8/4P3/3K3Q b - -","b4b1 d1d2 b1h1","pin",2],
+["r6q/pp1nkpp1/2p1p3/3p4/P2P1P2/2N1Q1p1/1PP2P1r/1R3RK1 b - -","h2h1","pin",2],
+["8/1R6/6k1/1p6/3K4/p7/B1r5/8 w - -","a2b1","pin",1],
+["r3kr2/nppb3p/5p1P/p2p2p1/P2PpP2/2P3P1/1BP1Nq2/R2QR2K b - -","d7g4 e2g1 g4d1","pin",2],
+["1r6/2p1k3/B7/3Pp2P/2p1p2P/2K4R/8/8 b - -","b8b3 c3c4 b3h3","pin",2],
+["r2q1br1/2pbk1pp/p1pp3n/4pp1Q/4P3/1PNP1N2/P1P2PPP/R1B1K2R w KQ -","c1g5 e7e6 e4f5","pin",2],
+["r5k1/2p3p1/p3p3/7p/1P1p4/3B1K2/1PPB3q/5Q2 b - -","a8f8 f3e4 f8f1","pin",2],
+["r3kr2/1ppb3p/2n2p1P/p2p2p1/P2PpP2/2P3P1/1BP1Nq2/2RQR2K b - -","d7g4 e2g1 g4d1","pin",2],
+["r1bkr3/1pp2pbp/p1nppqp1/5n2/3P1B1P/2N1PPP1/PPPQN3/R3KBR1 w Q -","f4g5 f6g5 h4g5","pin",2],
+["r1qr4/p2p2kp/bp1b1p2/1P1p2p1/P2QP1P1/5P1N/R1PN3P/4R1K1 b - -","d6c5 d4f2 c5f2","pin",2],
+["r1bk1b1r/1pp2p1p/p1nppqp1/5n2/3P1B1P/2N1PPP1/PPP1N3/R2QKB1R w KQ -","f4g5 f6g5 h4g5","pin",2],
+["5k1r/p7/3p4/4p3/P3n3/4B2P/5P1R/2R3K1 w - -","c1c8 f8g7 h2g2","pin",2],
+["r1bk2nr/pppp4/2n3p1/2bNp3/4P2q/1P3P2/P1PPK2P/R1BQ1BNR b - -","h4f2 e2d3 f2d4","pin",2],
+["r1bqk2r/ppp2pp1/2n2n2/2bp2Bp/3P4/N5PP/PP1QPP2/R3KBNR b KQkq -","c5b4","pin",2],
+["8/5p2/2Bp3k/1P1Pp3/8/2B1r3/6K1/8 w - -","c3d2 f7f5 d2e3","pin",2],
+["8/4k2p/1r3pp1/p1p1p3/b1P3PP/P1K2N2/5P2/6R1 b - -","b6b3 c3d2 b3f3","pin",2],
+["4k1r1/5pp1/4pn2/p2p3p/1b5P/1P2KP2/1PP3B1/6R1 b - -","b4c5 e3e2 c5g1","pin",2],
+["r1bk3r/1pp2pbp/p1nppqp1/5n2/3P1B1P/2N1PPP1/PPPQN3/R3KB1R w KQ -","f4g5","pin",2],
+["r1bq1br1/pp1pk1pp/3pp3/1P3p2/1n1P3P/2N2P2/P1P2KP1/R1BQ1BNR w - -","c1g5 e7e8 g5d8","pin",2],
+["4qbr1/1Q6/4k1p1/2p4p/2Np2P1/3P3P/PP2P3/4R1K1 w - -","b7e4 e6d7 c4b6","pin",2],
+["rnb2rk1/1ppp1p2/4p1p1/pP5p/1q1Pn3/2NQPN2/P1P2PPP/2KR1B1R b - -","b4a3 c1b1 e4c3","pin",2],
+["3rkr2/1ppbn2p/5p1P/p2p2p1/P2PpP2/2P3P1/1BP1Nq2/2RQR2K b - -","d7g4 e2g1 g4d1","pin",2],
+["r1bq1k2/3pr3/1pp5/p6Q/2P2p2/P2P3P/1P3PP1/2K1RB1R w - -","h5h8 f8f7 h8d8","pin",2],
+["7r/k1r4P/1p3bpR/1P1pp3/4n3/p2K2N1/P1P5/2B2R2 b - -","c7c3","pin",1],
+["r1bkrb2/1pp2p1p/p1n1pqp1/3p1n2/3P1B1P/2N1PPPB/PPPQN3/1R2K1R1 w - -","f4g5 f6g5 h4g5","pin",2],
+["r4bnr/p1q1pkpp/4pp2/8/8/2PQP3/PPPK1PPP/R1B4R b - -","a8d8","pin",2],
+["4k3/pp6/2p1Npp1/4n2q/4P2P/8/PP3P2/5KR1 b - -","h5d1","pin",1],
+["r1bkr3/1pp2pbp/p1n1pqp1/3p1n2/3P1B1P/2N1PPPB/PPPQN3/R3K1R1 w Q -","f4g5 f6g5 h4g5","pin",2],
+["8/3k4/3n3R/2R5/7P/2P2P2/5PK1/2r5 w - -","c5d5","pin",1],
+["4R3/8/8/2b5/8/6P1/2k2P1P/5K2 w - -","e8c8 c2d3 c8c5","pin",2],
+["4rr2/2p2p1k/p1n2n2/1Pbp4/5PPp/2P2K2/RP1B2P1/1b3BNR b - -","b1e4 f3e2 e4g2","pin",2],
+["5bn1/2p1p1r1/qp2P2p/2kr2p1/p2pQ1P1/1P1P1N2/P1P2P1R/R1B2K2 w - -","c1a3","pin",2],
+["4k3/6R1/2N4B/p7/3P4/8/P1P2K1P/4r3 w - -","f2e1 e8f8 a2a4 f8e8 g7e7","m3",3],
+["1k3b1r/4Rppp/1q1r4/1N4P1/5B2/3p4/1PQ2PP1/4KB1R w K -","e7e8 b6d8 c2c7 b8a8 c7a7","m3",3],
+["3r4/2pk2b1/r2p1p2/4p1p1/pnNPP1P1/2K4R/PB1PQ3/R5q1 b - -","g1d4 c3b4 d8b8 b4a3 d4c5","m3",3],
+["6k1/5pp1/1p1q4/p6p/PPbPpPn1/4P3/3B2P1/3Q2K1 b - f3","e4f3 d1e2 d6h2 g1f1 h2h1","m3",3],
+["r3k3/2pR2p1/1p2p2p/4P3/p4p1N/P1r5/5PPP/3R2K1 w - -","h4g6 c3d3 d1d3 f4f3 d7e7","m3",3],
+["4r3/1pp2k2/5n2/p2p2p1/P6P/1P6/2bRr3/5K2 b - -","e2d2 h4g5 c2d3 f1g1 e8e1","m3",3],
+["1r6/2r1k3/1p1p3p/7P/pP1B1Pp1/P7/2qP4/K2R4 b - -","c2d1 a1a2 d1b3 a2a1 c7c1","m3",3],
+["2kr1r2/1pp2p2/5n2/2P2qp1/Q1B1p1p1/P3P1P1/R3KP1n/2B5 b - -","f5f3 e2e1 f3h1 e1e2 h1f1","m3",3],
+["r3kbr1/1p1qpp2/1P4Pp/3p3R/3P1N2/RpPBP1P1/5P2/4K3 w - -","a3a8 d7c8 d3b5 e8d8 h5d5","m3",3],
+["6k1/5p2/8/6p1/3p3P/5q2/5P1K/8 b - -","g5h4 h2g1 h4h3 g1f1 f3d1","m3",3],
+["4k2r/1p1npp1p/2pp3p/q4P2/4P2P/Pb6/1K2N1P1/R4BR1 b k -","a5d2 b2b3 d7c5 b3c4 b7b5","m3",3],
+["2b3k1/2p3pp/prn5/3qP3/Q3p2b/6P1/2KBP2P/RN3r2 b - -","c6d4 c2c3 d4e2 c3c2 d5d3","m3",3],
+["8/3k4/KP6/4q3/8/2P5/8/8 b - -","d7c6 b6b7 e5b5 a6a7 b5b7","m3",3],
+["Q4b2/6p1/3p4/1kpP1qPN/1np5/2B1p3/8/3BK3 w - -","a8b7 b5a5 b7a7 a5b5 d1a4","m3",3],
+["3r2r1/2pN2kp/p5p1/1p2n3/6P1/P1Q1B2P/1P3P2/1R5K w - -","c3e5 g7f7 e5f6 f7e8 f6e6","m3",3],
+["6kr/3q1pp1/p2b3p/1p5P/2r1pP2/P3K1P1/2PB4/N1Q1R3 b - -","d6c5 e3e2 d7g4 e2f1 g4f3","m3",3],
+["2k2r2/4nr1p/R1bQ1p1P/1p1p1Pp1/1B1P2P1/8/2P5/5K2 w - -","b4a5 c8b7 d6c7 b7a6 c7b6","m3",3],
+["2rr2k1/5ppp/8/1pPp1P2/4pQ2/3nP3/6PP/q1N2K1R b - -","a1c1 f1e2 c1c2 e2f1 c2d1","m3",3],
+["r1b3k1/1p2bpp1/pn2p1q1/5n2/P1pP3r/2P5/RPB2K2/1NBQ3R b - -","g6g3 f2e2 g3g2 e2e1 h4h1","m3",3],
+["3rk3/Qpp2p2/2p5/4pr2/pP4bq/2P5/P4pBP/1R3K1R b - -","g4e2 f1e2 h4c4 e2e3 c4d3","m3",3],
+["8/2p1qk2/p1b5/2p1PpP1/3p4/NP1P2Br/PQPK4/8 b - -","e7g5 d2e2 g5e3 e2f1 h3h1","m3",3],
+["3r2k1/4qpp1/1Q6/7p/1N1p4/1B3bP1/1P1K1P1P/5N2 b - -","e7e2 d2c1 e2e1 c1c2 e1d1","m3",3],
+["3k2rr/p3Rp2/n2N1p2/2pP1Pbp/P7/1Pq2NPP/2P1QP2/R5K1 w - -","d6f7 d8c8 e2a6 c8b8 a6b7","m3",3],
+["q1kr3r/3p1pp1/p2B1n1p/1N2p3/8/3B4/P1P2PPP/RR2K3 w - -","b5a7 a8a7 d3a6 a7a6 b1b8","m3",3],
+["8/5p2/8/6Rp/4P3/3Q2P1/2r2k2/3b3K w - -","g5f5 d1f3 f5f3 f2e1 f3f1","m3",3]
+];
+</script>
+<script>
+{
+const $ = s => document.querySelector(s), app = $('#app');
+const START = Chess.START, VALS = [0, 1, 3, 3, 5, 9, 0];
+const NOM = ['', 'пешка', 'конь', 'слон', 'ладья', 'ферзь', 'король'], ACC = ['', 'пешку', 'коня', 'слона', 'ладью', 'ферзя', 'короля'], INS = ['', 'пешкой', 'конём', 'слоном', 'ладьёй', 'ферзём', 'королём'];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const rnd = a => a[Math.random() * a.length | 0];
+
+// ---------- Память игрока ----------
+const KEY = 'savely-chess-1';
+let S = { done: {}, exam: {}, solved: 0, wins: {}, errs: [], seen: {}, day: {}, sound: true, voice: false, open: false, nick: null, last: null, lv: 1, side: 1, coach: true };
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
+const today = () => { const d = new Date(), k = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); if (S.day.k !== k) S.day = { k, l: 0, p: 0, g: 0 }; return S.day; };
+const tick = w => { today()[w]++; save(); };
+
+// ---------- Рисунки ----------
+const SH = { // свои фигуры, поле 45×45
+  P: '<circle cx="22.5" cy="13" r="6"/><path d="M15.5 21.5q7-4 14 0l-2.5 3c0 5 4.5 7 6 12h-21c1.5-5 6-7 6-12z"/>',
+  N: '<path d="M13 36.5c-.5-7 6-9 7-14-2.500 1.500-4.500 3.800-7.800 4.300-2.300-.2-3.700-2-3.200-4.200 1.500-4 3.800-6.500 6.300-9.600l.7-6.500 4.500 3.600c8.500.4 14 7 14 17.400 0 4-.5 7-1 9z"/><circle class="e" cx="17.500" cy="15.800" r="1.500"/><path class="l" d="M24 13.500c4.500 2.500 6.500 7 6.500 13.500"/>',
+  B: '<circle cx="22.500" cy="7" r="2.800"/><path d="M22.500 9.500c6.500 5 8 9 8 12.500 0 3-1.500 5-3.500 6l1 2.500 4 6h-19l4-6 1-2.500c-2-1-3.500-3-3.500-6 0-3.500 1.500-7.500 8-12.500z"/><path class="l" d="M25.500 14l-4.500 7M17.500 28.500h10"/>',
+  R: '<path d="M11.500 8h5v3.500h3.500V8h5v3.500h3.500V8h5v9l-3.500 3v11l3 5.500h-21l3-5.500V20l-3.500-3z"/><path class="l" d="M15 20h15M15 31h15"/>',
+  Q: '<path d="M9 14l5 10.500 2-13.500 6.500 12.500L29 11l2 13.500L36 14l-3 17 1 5.500H11L12 31z"/><circle cx="8.500" cy="12" r="2.600"/><circle cx="16" cy="8.800" r="2.600"/><circle cx="29" cy="8.800" r="2.600"/><circle cx="36.500" cy="12" r="2.600"/><circle cx="22.500" cy="21" r="2"/><path class="l" d="M13 31h19"/>',
+  K: '<path d="M21 3.500h3v3h3v3h-3v4h-3v-4h-3v-3h3z"/><path d="M22.500 13c3 0 4.500 2 4 4.500C30 14 37 15 37 21c0 4.500-4 7-5 10l1 5.500H12L13 31c-1-3-5-5.500-5-10 0-6 7-7 10.500-3.500-.5-2.500 1-4.500 4-4.500z"/><path class="l" d="M22.500 18v9M13.500 31h18"/>'
+};
+let defs = '';
+for (const c of ['w', 'b']) for (const p in SH) {
+  const f = c === 'w' ? '#fffaf0' : '#3a3d49', s = c === 'w' ? '#3a2417' : '#0f1118', l = c === 'w' ? '#3a2417' : '#c9d0dc';
+  defs += `<symbol id="${c}${p}" viewBox="0 0 45 45"><g fill="${f}" stroke="${s}" stroke-width="1.600" stroke-linejoin="round" stroke-linecap="round">${SH[p].replace(/class="l"/g, `fill="none" stroke="${l}"`).replace(/class="e"/g, `fill="${l}" stroke="none"`)}<rect x="9.500" y="36.500" width="26" height="5" rx="2"/></g></symbol>`;
+}
+$('#defs').innerHTML = defs;
+const pic = (p, c = 'w') => `<svg viewBox="0 0 45 45" aria-hidden="true"><use href="#${c}${p}"/></svg>`;
+function elephant(mood = 'ok') {
+  const mouth = mood === 'sad' ? 'M88 150q8-8 18-2' : 'M84 142q10 12 24 4', brow = mood === 'sad' ? 'M70 74l18-7M130 74l-18-7' : 'M70 68q9-7 18-1M130 68q-9-7-18-1';
+  return `<svg class="el" viewBox="0 0 200 200" role="img" aria-label="Тренер Слон Савелий">
+<path d="M52 200q2-46 48-46t48 46z" fill="#24414f"/><path d="M84 160l16 40 16-40z" fill="#fffaf0"/>
+<path d="M62 58C30 26 2 52 6 92s36 56 58 28z" fill="#7f97a8"/><path d="M58 68C36 46 16 62 19 92s24 38 38 20z" fill="#e79a8e"/>
+<path d="M138 58c32-32 60-6 56 34s-36 56-58 28z" fill="#7f97a8"/><path d="M142 68c22-22 42-6 39 24s-24 38-38 20z" fill="#e79a8e"/>
+<path d="M100 28c34 0 48 24 46 58-2 30-14 56-30 64-6 4-26 4-32 0-16-8-28-34-30-64-2-34 12-58 46-58z" fill="#9db4c3"/>
+<path d="M100 28c34 0 48 24 46 58-2 30-14 56-30 64-3 2-8 3-13 3 20-30 28-90-3-125z" fill="#8ba3b3"/>
+<path d="M86 96c-2 34 0 54 10 68 9 13 30 14 38 2 5-8 0-18-8-17-6 1-5 8-10 8-9 0-10-26-8-61z" fill="#9db4c3" stroke="#7088989c" stroke-width="2.500"/>
+<path d="M88 116q8 4 18 0M88 129q9 4 19 0M92 143q9 4 17-1" fill="none" stroke="#6f8797" stroke-width="2.500" stroke-linecap="round"/>
+<path d="M74 122q-8 16-20 18 2 8 12 6 14-4 18-18zM122 122q4 6 6 9l14 3q-6-8-9-16z" fill="#fff6e2"/>
+<circle cx="78" cy="88" r="16" fill="#fff" stroke="#24414f" stroke-width="4"/><circle cx="122" cy="88" r="16" fill="#fff" stroke="#24414f" stroke-width="4"/><path d="M94 88h12" stroke="#24414f" stroke-width="4"/>
+<circle cx="81" cy="90" r="6.500" fill="#1c2a31"/><circle cx="119" cy="90" r="6.500" fill="#1c2a31"/><circle cx="83" cy="87" r="2" fill="#fff"/><circle cx="121" cy="87" r="2" fill="#fff"/>
+<path d="${brow}" fill="none" stroke="#4d6472" stroke-width="4" stroke-linecap="round"/>
+<path d="M100 22l-26 8 26 10 26-10z" fill="#24414f"/><path d="M84 34v9q16 8 32 0v-9l-16 6z" fill="#1a3240"/><path d="M124 31v16" stroke="#ff5a3c" stroke-width="3"/><circle cx="124" cy="49" r="4" fill="#ff5a3c"/>
+<path d="M72 176l22 9-22 11zM128 176l-22 9 22 11z" fill="#ff5a3c"/><circle cx="100" cy="185" r="7" fill="#d53c20"/></svg>`;
+}
+const ICO = {
+  back: '<path d="M15 5l-7 7 7 7"/>', flip: '<path d="M7 4v15l-3-3M17 20V5l3 3"/>', on: '<path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 010 6M19 6.500a8 8 0 010 11"/>', off: '<path d="M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5"/>',
+  talk: '<path d="M4 5h16v11H11l-4 4v-4H4z"/>', book: '<path d="M12 6C9 4 6 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v13"/>', star: '<path d="M12 3l2.700 6 6.300.600-4.800 4.200 1.500 6.200L12 16.700 6.300 20l1.500-6.200L3 9.600 9.300 9z"/>', cup: '<path d="M7 4h10v6a5 5 0 01-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 15v4M8 20h8"/>', net: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.500 3 3.500 15 0 18M12 3c-3.500 3-3.500 15 0 18"/>'
+};
+const ico = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]}</svg>`;
+
+// ---------- Звук и голос ----------
+let ac;
+function snd(k) {
+  if (!S.sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    const seq = { move: [[210, .05]], cap: [[150, .05], [110, .07]], good: [[523, .09], [659, .09], [784, .16]], bad: [[220, .12], [175, .2]], win: [[523, .1], [659, .1], [784, .1], [1047, .3]] }[k]; let t = ac.currentTime;
+    seq.forEach(([f, d]) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = k === 'move' || k === 'cap' ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d); t += d * .8; });
+  } catch (e) { }
+}
+const ruVoice = () => { try { return speechSynthesis.getVoices().find(v => /^ru/i.test(v.lang)); } catch (e) { return null; } };
+function talk(html) {
+  if (!S.voice) return;
+  try { const v = ruVoice(); if (!v) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(html.replace(/<[^>]+>/g, ' ')); u.voice = v; u.lang = 'ru-RU'; u.rate = .98; speechSynthesis.speak(u); } catch (e) { }
+}
+
+// ---------- Движок в отдельном потоке ----------
+const TAIL = `;function run(d){var g=new Chess.Game(d.f);(d.mv||[]).forEach(function(u){g.play(u)});
+if(d.op==='bot')return{u:Chess.bot(g,d.lv)};
+if(d.op==='th'){if(g.check())return{};g.nul();var a=Chess.analyze(g,{depth:4,time:500})[0];if(!a)return{};var h=new Chess.Game(g.fen());return{u:a.uci,s:a.score,base:g.eval(),m:Chess.motif(h,a.uci)}}
+return{r:Chess.analyze(g,d.o)}}`;
+let wk, wid = 0; const pend = {};
+function boot() {
+  try {
+    wk = new Worker(URL.createObjectURL(new Blob([$('#core').textContent + TAIL + ';onmessage=function(e){var o={};try{o=run(e.data)}catch(x){o={err:String(x)}}o.id=e.data.id;postMessage(o)}'], { type: 'text/javascript' })));
+    wk.onmessage = e => { const f = pend[e.data.id]; delete pend[e.data.id]; if (f) f(e.data); };
+    wk.onerror = () => { wk = null; Object.values(pend).forEach(f => f.retry()); };
+  } catch (e) { wk = null; }
+}
+boot();
+const runHere = new Function('Chess', TAIL.slice(1) + ';return run')(Chess);
+function ask(d) {
+  return new Promise(res => { const id = ++wid; d = Object.assign({ id }, d); const local = () => setTimeout(() => res(runHere(d)), 30); if (!wk) return local(); pend[id] = res; res.retry = local; wk.postMessage(d); });
+}
+const an = async (f, mv, time, multi) => (await ask({ op: 'an', f, mv, o: { time, multi, depth: 14 } })).r || [];
+const wp = s => 1 / (1 + Math.pow(10, -s / 400));
+async function judge(f, mv, u, pre) { // насколько ход хуже лучшего
+  pre = await (pre || an(f, mv, 450)); const g = new Chess.Game(f); mv.concat(u).forEach(x => g.play(x)); const ov = g.over(); let s2, rep = null;
+  if (ov) s2 = ov.r === 'mate' ? 30000 : 0; else { const a = await an(f, mv.concat(u), 400); s2 = -a[0].score; rep = a[0].uci; }
+  const best = pre[0]; let loss = Math.max(0, wp(best.score) - wp(s2)); if (best.uci === u) loss = 0;
+  if (best.score > 29000 && s2 < 29000 && loss < .08) loss = .08;
+  return { loss, cp: best.score - s2, best: best.uci, reply: rep, s1: best.score, s2 };
+}
+
+// ---------- Слова тренера ----------
+const clean = f => new Chess.Game(f);
+function sanOf(g, u) { const m = g.find(u); return m ? g.san(m) : u; }
+function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' и ' + a[a.length - 1]; }
+function names(g, sqs) { return list([...new Set(sqs)].map(s => ACC[Math.abs(g.b[Chess.sq(s)])]).filter(Boolean)); }
+function danger(f, u) { // что сделает соперник ходом u в позиции f
+  const g = clean(f), m = Chess.motif(g, u), s = `<b>${sanOf(g, u)}</b>`;
+  if (m.k === 'mate') return `Соперник ответит ${s}, и это мат!`;
+  if (m.cap && m.gain > 60) return `Соперник заберёт ${ACC[m.cap]} на ${m.to}: ${s}.`;
+  if (m.k === 'fork') return `Соперник сыграет ${s}. Это вилка: он нападёт сразу на ${names(g, m.sq)}.`;
+  if (m.k === 'pin') return `Соперник сыграет ${s} и свяжет твою фигуру.`;
+  if (m.k === 'skewer') return `Соперник сыграет ${s}: сквозной удар по линии.`;
+  if (m.k === 'disc') return `Соперник сыграет ${s} и откроет удар другой фигурой.`;
+  if (m.k === 'promo') return `Соперник проведёт пешку: ${s}.`;
+  return `Соперник ответит ${s}, и тебе станет труднее.`;
+}
+function idea(f, u) { // мысль без ответа
+  const g = clean(f), m = Chess.motif(g, u), p = Math.abs(g.b[Chess.sq(u.slice(0, 2))]);
+  if (g.check()) return 'Тебе шах. Проверь по порядку: побить, закрыться, уйти.';
+  return { mate: 'Здесь есть мат! Проверь все шахи.', fork: 'Поищи вилку: одним ходом напасть сразу на двоих.', pin: 'Посмотри, кто у соперника стоит на одной линии. Можно связать.', skewer: 'Кто-то дорогой стоит впереди на линии. Попробуй сквозной удар.', disc: 'Отойди одной фигурой, чтобы открыть дорогу другой.', win: 'Проверь, нельзя ли что-то выгодно побить.', promo: 'Пешка мечтает стать ферзём.', check: 'Посмотри внимательно на шахи.' }[m.k] || (g.n < 10 && (p === 2 || p === 3) ? 'Выведи ещё одну лёгкую фигуру.' : p === 6 && Math.abs(Chess.sq(u.slice(0, 2)) - Chess.sq(u.slice(2, 4))) === 2 ? 'Пора спрятать короля.' : `Подумай, какой ход полезно сделать ${INS[p]}.`);
+}
+const YES = ['Верно!', 'Отлично!', 'Точно в цель!', 'Вот это ход!', 'Молодец!'];
+
+// ---------- Доска ----------
+let bd; // текущая доска
+function Board(el, o) {
+  this.el = el; this.o = o; this.side = o.side || 1; this.arrows = []; this.marks = []; this.sel = null; this.last = null; this.can = null;
+  el.setAttribute('role', 'application'); el.setAttribute('aria-label', 'Шахматная доска');
+  el.addEventListener('pointerdown', e => this.down(e)); el.addEventListener('pointermove', e => this.move(e)); el.addEventListener('pointerup', e => this.up(e)); el.addEventListener('pointercancel', () => { this.drag = null; this.draw(); });
+}
+Board.prototype = {
+  xy(q) { const f = q & 7, r = q >> 4; return this.side > 0 ? [f, 7 - r] : [7 - f, r]; },
+  at(e) { const b = this.el.getBoundingClientRect(), x = Math.floor((e.clientX - b.left) / b.width * 8), y = Math.floor((e.clientY - b.top) / b.height * 8); if (x < 0 || y < 0 || x > 7 || y > 7) return -1; return this.side > 0 ? (7 - y) * 16 + x : y * 16 + 7 - x; },
+  set(g, last) { this.g = clean(g.fen()); this.last = last || null; this.sel = null; this.els = {}; this.fresh = true; this.draw(); },
+  go(u) { // анимированный ход
+    const g = this.g, p = g.play(u); if (!p) return null; const f = Chess.sq(u.slice(0, 2)), t = Chess.sq(u.slice(2, 4)), e = this.els[f];
+    if (this.els[t]) this.els[t].remove(); delete this.els[f]; if (e) { this.els[t] = e; } this.last = u; this.sel = null; this.draw(); snd(/:/.test(p.san) ? 'cap' : 'move'); return p;
+  },
+  legal(q) { return this.g.legal().filter(m => (m & 127) === q); },
+  draw() {
+    const g = this.g; if (!g) return; let h = '';
+    const mk = (q, c) => { const [x, y] = this.xy(q); h += `<div class="mk ${c}" style="left:${x * 12.5}%;top:${y * 12.5}%"></div>`; };
+    if (this.last) { mk(Chess.sq(this.last.slice(0, 2)), 'last'); mk(Chess.sq(this.last.slice(2, 4)), 'last'); }
+    this.marks.forEach(s => s[0] === '!' ? mk(Chess.sq(s.slice(1)), 'bad') : mk(Chess.sq(s), 'mrk'));
+    if (g.check()) mk(g.k[g.t], 'bad');
+    if (this.sel != null) { mk(this.sel, 'sel'); const seen = {}; this.legal(this.sel).forEach(m => { const t = m >> 7 & 127; if (!seen[t]) { seen[t] = 1; mk(t, g.b[t] ? 'cap' : 'dot'); } }); }
+    for (let i = 0; i < 8; i++) { const f = this.side > 0 ? i : 7 - i, r = this.side > 0 ? 8 - i : i + 1; h += `<span class="co ${i % 2 ? '' : 'd'}" style="left:${i * 12.5 + 10.2}%;bottom:2px">${'abcdefgh'[f]}</span><span class="co ${i % 2 ? 'd' : ''}" style="left:2px;top:${i * 12.5 + .8}%">${r}</span>`; }
+    if (!this.lay) { this.lay = document.createElement('div'); this.lay.style.cssText = 'inset:0'; this.lay.className = 'lay'; this.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); this.svg.setAttribute('class', 'arr'); this.svg.setAttribute('viewBox', '0 0 80 80'); this.el.append(this.lay, this.svg); }
+    this.lay.innerHTML = h;
+    if (this.fresh) { this.el.querySelectorAll('.pc').forEach(e => e.remove()); this.fresh = false; }
+    const used = {};
+    for (let q = 0; q < 128; q++) { if (q & 0x88 || !g.b[q]) continue; const id = (g.b[q] > 0 ? 'w' : 'b') + 'PNBRQK'[Math.abs(g.b[q]) - 1]; let e = this.els[q]; if (!e) { // рокировка: ладья приезжает
+        for (const z in this.els) if (!g.b[z] && this.els[z].dataset.p === id) { e = this.els[z]; delete this.els[z]; break; }
+        if (!e) { e = document.createElement('div'); e.className = 'pc'; this.el.append(e); } this.els[q] = e; }
+      if (e.dataset.p !== id) { e.dataset.p = id; e.innerHTML = `<svg viewBox="0 0 45 45"><use href="#${id}"/></svg>`; } const [x, y] = this.xy(q); if (!(this.drag && this.drag.q === q && this.drag.on)) { e.classList.remove('drag'); e.style.transform = `translate(${x * 100}%,${y * 100}%)`; } used[q] = 1; }
+    for (const q in this.els) if (!used[q]) { this.els[q].remove(); delete this.els[q]; }
+    this.svg.innerHTML = this.arrows.map(a => { const c = a[0] === '!' ? '#d92d12' : '#0b8d98', u = a.replace('!', ''), [x1, y1] = this.xy(Chess.sq(u.slice(0, 2))).map(v => v * 10 + 5), [x2, y2] = this.xy(Chess.sq(u.slice(2, 4))).map(v => v * 10 + 5), L = Math.hypot(x2 - x1, y2 - y1), dx = (x2 - x1) / L, dy = (y2 - y1) / L, ex = x2 - dx * 5, ey = y2 - dy * 5; return `<g opacity=".85"><path d="M${x1 + dx * 2} ${y1 + dy * 2}L${ex} ${ey}" stroke="${c}" stroke-width="1.900" stroke-linecap="round"/><path d="M${x2 - dx} ${y2 - dy}L${ex - dy * 2.6} ${ey + dx * 2.6}L${ex + dy * 2.6} ${ey - dx * 2.6}z" fill="${c}"/></g>`; }).join('');
+  },
+  mine(q) { return this.can && this.g.t === this.can && this.g.b[q] * this.can > 0; },
+  down(e) {
+    const q = this.at(e); if (q < 0 || !this.can || this.g.t !== this.can) return; e.preventDefault();
+    if (this.sel != null && q !== this.sel && !this.mine(q)) { const s = this.sel; this.sel = null; return this.tryGo(s, q); }
+    if (this.mine(q)) { this.was = this.sel === q; this.sel = q; this.drag = { q, x: e.clientX, y: e.clientY }; try { this.el.setPointerCapture(e.pointerId); } catch (x) { } this.draw(); }
+  },
+  move(e) { const d = this.drag; if (!d) return; if (!d.on && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return; d.on = true; const b = this.el.getBoundingClientRect(), c = b.width / 8, p = this.els[d.q]; if (!p) return; p.classList.add('drag'); p.style.transform = `translate(${e.clientX - b.left - c / 2}px,${e.clientY - b.top - c * .7}px)`; },
+  up(e) { const d = this.drag; if (!d) return; this.drag = null; const q = this.at(e); if (d.on) { if (q >= 0 && q !== d.q && this.legal(d.q).some(m => (m >> 7 & 127) === q)) { this.sel = null; return this.tryGo(d.q, q); } this.sel = null; } else if (this.was) this.sel = null; this.draw(); },
+  async tryGo(f, t) {
+    const ms = this.legal(f).filter(m => (m >> 7 & 127) === t); if (!ms.length) return this.draw(); let u = Chess.nm(f) + Chess.nm(t);
+    if (ms.length > 1) { this.draw(); const p = await promo(this.g.t); if (!p) return; u += p; }
+    this.o.onMove && this.o.onMove(u);
+  }
+};
+function modal(html, on) { const d = document.createElement('div'); d.className = 'ov'; d.innerHTML = `<div role="dialog" aria-modal="true">${html}</div>`; document.body.append(d); return new Promise(r => { d.onclick = e => { const b = e.target.closest('[data-v]'); if (b || e.target === d) { d.remove(); r(b ? b.dataset.v : ''); } }; const f = d.querySelector('button'); f && f.focus(); }); }
+const promo = t => modal(`<h2>В кого превратить пешку?</h2><div class="pr">${'QRBN'.split('').map(p => `<button data-v="${p.toLowerCase()}" aria-label="${NOM['PNBRQK'.indexOf(p) + 1]}">${pic(p, t > 0 ? 'w' : 'b')}</button>`).join('')}</div>`);
+const sure = (q, yes, no) => modal(`<h2>${q}</h2><div class="btns"><button class="b" data-v="">${no || 'Нет'}</button><button class="b hot" data-v="1">${yes}</button></div>`);
+
+// ---------- Экран с доской ----------
+let run = 0; // номер экрана, чтобы старые ответы не мешали
+let backTo = () => home();
+function table(title, back, extra = '') {
+  run++; stopNet(); document.body.classList.add('play'); backTo = back; try { speechSynthesis.cancel(); } catch (e) { }
+  app.innerHTML = `<div class="top"><button class="ib" id="back" aria-label="Назад">${ico('back')}</button><h2>${title}</h2>${ruVoice() ? `<button class="ib" id="voice" aria-pressed="${S.voice}" aria-label="Голос тренера" style="${S.voice ? 'background:var(--hot);color:var(--hotink)' : ''}">${ico('talk')}</button>` : ''}<button class="ib" id="snd" aria-label="Звук">${ico(S.sound ? 'on' : 'off')}</button></div>${extra}
+<div class="tbl"><div><div id="ptop"></div><div class="bw"><div class="board" id="board"></div></div><div id="pbot"></div></div><div id="side"><div class="coach" id="coach">${elephant()}<div class="say" id="say" aria-live="polite"></div></div><div class="btns" id="btns"></div><div id="more"></div></div></div>`;
+  $('#back').onclick = () => backTo(); $('#snd').onclick = () => { S.sound = !S.sound; save(); $('#snd').innerHTML = ico(S.sound ? 'on' : 'off'); snd('move'); };
+  if ($('#voice')) $('#voice').onclick = () => { S.voice = !S.voice; save(); const b = $('#voice'); b.style.cssText = S.voice ? 'background:var(--hot);color:var(--hotink)' : ''; b.setAttribute('aria-pressed', S.voice); if (S.voice) talk($('#say').innerHTML); else speechSynthesis.cancel(); };
+  scrollTo(0, 0);
+}
+function say(t, mood = '') {
+  const e = $('#say'); if (!e) return; e.innerHTML = t; e.className = 'say ' + mood; const c = $('#coach'); c.querySelector('.el').outerHTML = elephant(mood === 'bad' ? 'sad' : 'ok'); c.classList.toggle('hop', mood === 'good'); talk(t);
+}
+function btns(a) { const e = $('#btns'); if (!e) return; e.innerHTML = a.map((b, i) => `<button class="b ${b[2] || ''}" data-i="${i}">${b[0]}</button>`).join(''); e.onclick = x => { const b = x.target.closest('[data-i]'); if (b) a[b.dataset.i][1](); }; }
+
+// Одно упражнение. q: {f, s, h, t, o, ok, x}; cb: {done(ok), hints, once}
+function exercise(q, cb) {
+  const g = clean(q.f), me = g.t, sol = q.s.split(' '), r = run; let i = 0, mv = [], tip = 0, errs = 0, busy = false;
+  bd = new Board($('#board'), { side: me, onMove: go }); bd.set(g); bd.can = me;
+  const intro = `${q.t}${/чёрн/i.test(q.t) || q.quiet ? '' : me > 0 ? '' : ' Ты играешь чёрными.'}`;
+  say(intro); base();
+  function base() { btns([...(cb.hints ? [['Подсказка', hint, tip ? '' : '']] : []), ...(cb.skip ? [['Пропустить', cb.skip]] : [])]); }
+  function hint() {
+    tip++; errs = errs || 0; const u = sol[i].split('|')[0]; const f = g.fen();
+    if (tip === 1) say(i === 0 && q.h ? q.h : idea(f, u)); else if (tip === 2) { bd.marks = [u.slice(0, 2)]; say(`Ходи ${INS[Math.abs(g.b[Chess.sq(u.slice(0, 2))])]}. Фигура подсвечена.`); } else { bd.arrows = [u]; say(`Вот ход: <b>${sanOf(g, u)}</b>. Сделай его и подумай, почему он сильный.`); } bd.draw();
+  }
+  async function go(u) {
+    if (busy || r !== run) return; busy = true; bd.can = null; bd.marks = []; bd.arrows = [];
+    const f0 = g.fen(), m0 = mv.slice(), full = g.play(u); if (!full) { busy = false; bd.can = me; return; } u = full.uci; bd.go(u); mv.push(u);
+    const alts = i === 0 && q.ok ? q.ok.concat(sol[0].split('|')) : sol[i].split('|'), ov = g.over(), isMate = ov && ov.r === 'mate';
+    if (alts.includes(u) || isMate) {
+      i++; const main = sol[i - 1].split('|').includes(u);
+      if (i >= sol.length || isMate || !main) { snd('good'); say(`<b>${rnd(YES)}</b> ${isMate && q.auto ? 'Мат.' : q.o || why(f0, u)}`, 'good'); return cb.done(true, errs + tip); }
+      say('Верно! Продолжай.'); await wait(550); if (r !== run) return; const w = sol[i++]; g.play(w); bd.go(w); mv.push(w); await wait(250); tip = 0; busy = false; bd.can = me; return base();
+    }
+    errs++; snd('bad');
+    if (cb.once) { const b = sol[i].split('|')[0]; say(`Не тот ход. Правильно было <b>${sanOf(clean(f0), b)}</b>. ${why(f0, b)}`, 'bad'); await wait(500); if (r !== run) return; bd.set(clean(f0)); bd.arrows = [b]; bd.draw(); return cb.done(false, errs); }
+    say('Хм, давай посмотрим, что ответит соперник…');
+    const j = await judge(q.f, m0, u); if (r !== run) return;
+    if (j.cp < 90 && j.s2 > -80) say('Неплохой ход, но тут есть ещё сильнее. Попробуй найти его.');
+    else if (ov) say('Это пат, ничья. А можно было больше!', 'bad');
+    else { const d = j.reply ? danger(g.fen(), j.reply) : ''; say(/станет труднее/.test(d) ? `Не то. После ответа <b>${sanOf(g, j.reply)}</b> твой удар уже не проходит.` : `Этот ход не подходит. ${d}`, 'bad'); if (j.reply) { bd.arrows = ['!' + j.reply]; bd.draw(); } }
+    btns([['Вернуть ход', () => { g.undo(); mv = m0; bd.arrows = []; bd.set(g); bd.can = me; busy = false; say(intro); base(); }, 'hot']]);
+  }
+}
+function why(f, u) {
+  const g = clean(f), m = Chess.motif(g, u);
+  return { mate: 'Это мат.', fork: `Вилка: под ударом сразу ${names(gAfter(f, u), m.sq)}.`, pin: 'Это связка: фигура не может уйти, за ней стоит кто-то дороже.', skewer: 'Сквозной удар: передний уйдёт, задний пропадёт.', disc: 'Вскрытое нападение: одна фигура отошла, другая ударила.', win: m.cap ? `Ты выгодно берёшь ${ACC[m.cap]}.` : '', promo: 'Пешка стала ферзём.' }[m.k] || 'Это был лучший ход в позиции.';
+}
+const gAfter = (f, u) => { const g = clean(f); g.play(u); return g; };
+
+// ---------- Учёба ----------
+const ids = STAGES.map((s, i) => s.L.map((l, j) => s.id + j));
+const stOpen = i => S.open || i === 0 || S.exam[STAGES[i - 1].id];
+let openSt = null;
+function setTab(t) {
+  document.body.classList.remove('play'); run++; stopNet(); try { speechSynthesis.cancel(); } catch (e) { }
+  const T = [['home', 'Учёба', 'book'], ['puz', 'Задачи', 'star'], ['play', 'Игра', 'cup'], ['net', 'Онлайн', 'net']];
+  $('#nav').innerHTML = T.map(x => `<button data-t="${x[0]}" ${x[0] === t ? 'aria-current="page"' : ''}>${ico(x[2])}${x[1]}</button>`).join('');
+  $('#nav').onclick = e => { const b = e.target.closest('[data-t]'); if (b) ({ home, puz, play, net })[b.dataset.t](); }; scrollTo(0, 0);
+}
+function next() { for (let i = 0; i < STAGES.length; i++) { if (S.exam[STAGES[i].id]) continue; for (let j = 0; j < STAGES[i].L.length; j++) if (!S.done[ids[i][j]]) return [i, j]; return [i, -1]; } return null; }
+function home() {
+  setTab('home'); const n = next(), d = today(); if (openSt === null) openSt = n ? n[0] : 0; const cnt = ids.flat().filter(x => S.done[x]).length;
+  const cta = !n ? 'Все ступени пройдены!' : n[1] < 0 ? `Сдать экзамен: ${STAGES[n[0]].name}` : cnt ? `Продолжить: ${STAGES[n[0]].L[n[1]].n}` : 'Начать первый урок';
+  app.innerHTML = `<section class="hero"><div><h1>${cnt ? 'С возвращением!' : 'Я научу тебя побеждать'}</h1><p>${cnt ? `Пройдено уроков: ${cnt} из ${ids.flat().length}. Решено задач: ${S.solved}.` : 'Слон Савелий, твой тренер по шахматам. Семь ступеней: на каждой уроки и экзамен.'}</p>${n ? `<button class="b hot" id="go">${cta}</button>` : ''}</div>${elephant()}</section>
+<div class="day"><b>План на сегодня</b><span class="${d.l ? 'y' : ''}">1 урок</span><span class="${d.p >= 5 ? 'y' : ''}">5 задач (${Math.min(d.p, 5)}/5)</span><span class="${d.g ? 'y' : ''}">1 партия</span></div>
+${STAGES.map((s, i) => { const o = stOpen(i), got = S.exam[s.id], c = ids[i].filter(x => S.done[x]).length; return `<section class="st ${o ? '' : 'no'} ${got ? 'got' : ''}"><button data-s="${i}" aria-expanded="${openSt === i}"><span class="bd">${pic(s.p, i === 6 ? 'b' : 'w')}</span><span><b>${i + 1}. ${s.name}</b><small>${o ? s.sub : 'Откроется после экзамена прошлой ступени'}</small></span><small>${got ? 'Сдано' : c + '/' + s.L.length}</small></button>${openSt === i ? `<div class="ls">${s.L.map((l, j) => `<button data-l="${i}-${j}" ${o ? '' : 'disabled'}><i class="${S.done[ids[i][j]] ? 'y' : ''}">${S.done[ids[i][j]] ? '✓' : ''}</i>${l.n}<small>${l.S.length} шаг${l.S.length < 5 ? 'а' : 'ов'}</small></button>`).join('')}<button class="ex" data-x="${i}" ${o ? '' : 'disabled'}><i class="${got ? 'y' : ''}">${got ? '✓' : ''}</i>Экзамен ступени<small>5 задач</small></button></div>` : ''}</section>`; }).join('')}
+<button class="lnk" id="all">${S.open ? 'Снова открывать ступени по порядку' : 'Для взрослых: открыть все ступени сразу'}</button>`;
+  if (n) $('#go').onclick = () => n[1] < 0 ? exam(n[0]) : lesson(n[0], n[1]);
+  $('#all').onclick = () => { S.open = !S.open; save(); home(); };
+  app.onclick = e => { const b = e.target.closest('[data-s],[data-l],[data-x]'); if (!b || b.disabled) return; const t = b.dataset; if (t.s) { openSt = openSt === +t.s ? -1 : +t.s; const y = scrollY; home(); scrollTo(0, y); } else if (t.l) { const [i, j] = t.l.split('-').map(Number); lesson(i, j); } else exam(+t.x); };
+}
+function lesson(i, j, k = 0) {
+  const L = STAGES[i].L[j], q = L.S[k]; app.onclick = null;
+  table(L.n, async () => home(), `<div class="dots">${L.S.map((_, x) => `<i class="${x < k ? 'y' : x === k ? 'c' : ''}"></i>`).join('')}</div>`);
+  const fin = () => { if (k + 1 < L.S.length) return lesson(i, j, k + 1); const id = ids[i][j]; const first = !S.done[id]; S.done[id] = 1; tick('l'); openSt = i; snd('win'); const more = j + 1 < STAGES[i].L.length;
+    say(`<b>Урок пройден!</b> ${more ? 'Следующий: «' + STAGES[i].L[j + 1].n + '».' : 'Все уроки ступени позади. Проверим тебя на экзамене?'}`, 'good'); btns([['К ступеням', home], [more ? 'Следующий урок' : 'Экзамен', () => more ? lesson(i, j + 1) : exam(i), 'hot']]); };
+  const nx = [k + 1 < L.S.length ? 'Дальше' : 'Закончить урок', fin, 'hot'], prev = k ? [['Назад', () => lesson(i, j, k - 1)]] : [];
+  if (q.k === 'say') { const g = clean(q.f); bd = new Board($('#board'), { side: 1 }); bd.arrows = q.a || []; bd.marks = q.m || []; const nxt = L.S[k + 1]; if (nxt && nxt.k !== 'say' && clean(nxt.f).t < 0 && g.t < 0) bd.side = -1; bd.set(g); say(q.t); btns([...prev, nx]); }
+  if (q.k === 'do') exercise(q, { hints: true, done: () => btns([['Ещё раз', () => lesson(i, j, k)], nx]) });
+  if (q.k === 'line') lineStep(q, nx, prev);
+  if (q.k === 'play') playOut(q, nx, () => lesson(i, j, k));
+}
+function lineStep(q, nx, prev) {
+  const g = clean(q.f), me = q.c || 1, r = run; let i = 0; bd = new Board($('#board'), { side: me, onMove: go }); bd.set(g); say(q.t); btns([...prev, ['Поехали', step, 'hot']]);
+  async function step() {
+    btns([]); while (i < q.l.length && !q.l[i][1]) { await wait(i ? 450 : 200); if (r !== run) return; g.play(q.l[i][0]); bd.arrows = []; bd.go(q.l[i][0]); i++; await wait(300); if (r !== run) return; }
+    if (i >= q.l.length) { snd('good'); say(q.o, 'good'); return btns([nx]); }
+    bd.arrows = [q.l[i][0]]; bd.can = me; bd.draw(); say(q.l[i][1]);
+  }
+  function go(u) { if (u !== q.l[i][0]) { say('Это тоже возможно, но сейчас разучиваем по стрелке. ' + q.l[i][1]); bd.draw(); return; } bd.can = null; bd.arrows = []; g.play(u); bd.go(u); i++; step(); }
+}
+function playOut(q, nx, again) { // доиграть до мата или ферзя против компьютера
+  const g = clean(q.f), me = g.t, r = run; let mv = [], tip = 0; bd = new Board($('#board'), { side: me, onMove: go }); bd.set(g); bd.can = me; say(q.t); base();
+  function base() { btns([['Подсказка', hint], ['Сначала', again]]); }
+  async function hint() { tip++; if (tip === 1) return say(q.h); say('Думаю…'); const a = await an(q.f, mv, 700); if (r !== run) return; bd.arrows = [a[0].uci]; bd.draw(); say(`Попробуй <b>${sanOf(g, a[0].uci)}</b>.`); }
+  async function go(u) {
+    bd.can = null; bd.arrows = []; const p = g.play(u); bd.go(p.uci); mv.push(p.uci); let ov = g.over();
+    if (ov && ov.r === 'mate') { snd('win'); say(`<b>Мат!</b> ${q.o}`, 'good'); return btns([['Ещё раз', again], nx]); }
+    const lost = t => { snd('bad'); say(t, 'bad'); btns([['Вернуть ход', () => { g.undo(); mv.pop(); bd.set(g); bd.can = me; say('Попробуй иначе.'); base(); }, 'hot'], ['Сначала', again]]); };
+    if (ov) return lost({ stale: 'Пат! Королю некуда идти, но шаха нет. Это ничья. Всегда оставляй ему поле или давай шах.', rep: 'Позиция повторилась три раза, это ничья. Нужен другой план.', fifty: 'Прошло 50 ходов без взятий, ничья. Начни сначала, получится быстрее!' }[ov.r] || 'Ничья: для мата не хватает фигур.');
+    const a = await an(q.f, mv, 350); if (r !== run) return; const b = a[0].uci, cp = g.b[Chess.sq(b.slice(2, 4))]; if (cp && Math.abs(cp) > 0 && (q.goal === 'mate' || a[0].score > -200)) return lost(`Осторожно, ${NOM[Math.abs(cp)]} под боем! Король её съест.`.replace('её', Math.abs(cp) === 5 ? 'его' : 'её'));
+    if (q.goal === 'promo' && p.uci[4]) { snd('win'); say(`<b>Ферзь!</b> ${q.o}`, 'good'); return btns([['Ещё раз', again], nx]); }
+    if (q.goal === 'promo' && a[0].score > -120) return lost('Теперь пешку уже не провести, будет ничья. Король должен идти впереди пешки.');
+    await wait(250); if (r !== run) return; g.play(b); mv.push(b); bd.go(b); ov = g.over(); if (ov) return lost('Ничья. Попробуем другой план?'); bd.can = me; if (tip) { tip = 0; say('Продолжай.'); } base();
+  }
+}
+
+// ---------- Задачи и экзамены ----------
+const TH = { m1: ['Мат в 1 ход', 'Найди один точный удар'], m2: ['Мат в 2 хода', 'Считай ответ соперника'], m3: ['Мат в 3 хода', 'Для самых упорных'], fork: ['Вилка', 'Напади на двоих'], pin: ['Связка', 'Не дай уйти'], skewer: ['Сквозной удар', 'Бей насквозь'], disc: ['Вскрытый удар', 'Открой линию'], win: ['Выиграй фигуру', 'Кто плохо защищён?'], def: ['Спасись', 'Только один ход спасает'] };
+const pool = t => PUZ.map((p, i) => ({ f: p[0] + ' 0 1', s: p[1], t: p[2], d: p[3], id: i })).filter(p => !t || p.t === t);
+const task = p => ({ f: p.f, s: p.s, auto: 1, quiet: 1, t: `<b>${TH[p.t][0]}.</b> ${clean(p.f).t > 0 ? 'Ход белых.' : 'Ход чёрных, ты играешь ими.'} ${p.t === 'def' ? 'Позиция трудная. Найди единственный ход, который спасает.' : TH[p.t][1].replace(/([^?])$/, '$1.')}` });
+function solvedOne(p, clean1) { S.solved++; S.seen[p.id] = clean1 ? 2 : 1; tick('p'); }
+function exam(i) {
+  app.onclick = null; const s = STAGES[i], per = s.ex; let bag = []; const pools = per.map(t => pool(t).filter(p => p.d <= (i < 2 ? 1 : 2)).sort(() => Math.random() - .5)); for (let k = 0; bag.length < 5 && k < 40; k++) { const p = pools[k % pools.length].pop(); if (p) bag.push(p); }
+  let k = 0, res = []; const one = () => {
+    table(`Экзамен: ${s.name}`, async () => { if (await sure('Прервать экзамен?', 'Прервать')) home(); }, `<div class="dots">${bag.map((_, x) => `<i class="${x < k ? (res[x] ? 'y' : 'n') : x === k ? 'c' : ''}"></i>`).join('')}</div>`);
+    exercise(task(bag[k]), { once: true, done: ok => { res.push(ok); if (ok) solvedOne(bag[k], true); k++; btns([[k < bag.length ? 'Следующая' : 'Результат', () => k < bag.length ? one() : end(), 'hot']]); } });
+  }; const end = () => {
+    const n = res.filter(Boolean).length, ok = n >= 4, last = i === STAGES.length - 1; table('Результат', async () => home()); $('.bw').innerHTML = `<div style="background:var(--lt);border-radius:24px;padding:12%">${pic(s.p, i === 6 ? 'b' : 'w')}</div>`;
+    if (ok) { S.exam[s.id] = 1; save(); snd('win'); openSt = Math.min(i + 1, STAGES.length - 1); say(`<b>Сдано: ${n} из 5!</b> ${last ? 'Ты прошёл всю школу. Теперь играй, решай задачи и побеждай!' : `Открыта ступень «${STAGES[i + 1].name}».`}`, 'good'); btns([['Дальше', home, 'hot']]); }
+    else { snd('bad'); openSt = i; say(`Решено ${n} из 5, а нужно 4. Это не страшно: повтори уроки ступени и попробуй ещё. Задачи будут другие.`); btns([['К урокам', home], ['Ещё попытка', () => exam(i), 'hot']]); }
+  };
+  if (bag.length < 5) return home(); (async () => { table(`Экзамен: ${s.name}`, async () => home()); bd = new Board($('#board'), {}); bd.set(clean(START)); say(`Пять задач, подсказок нет, попытка одна. Можно ошибиться один раз. Не спеши: сначала шахи, потом взятия, потом угрозы.`); btns([['Начать', one, 'hot']]); })();
+}
+function puz() {
+  setTab('puz'); const c = t => pool(t).length, sv = t => pool(t).filter(p => S.seen[p.id]).length;
+  app.innerHTML = `<section class="hero"><div><h1>Задачи</h1><p>Чем больше задач, тем быстрее глаз находит удар. Решено: ${S.solved}.</p><button class="b hot" id="mix">Решать вперемешку</button></div>${elephant()}</section>
+${S.errs.length ? `<div class="card"><h2>Работа над ошибками</h2><p>Позиции из твоих партий, где был ход лучше: ${S.errs.length}.</p><button class="b" id="er">Исправить</button></div>` : ''}
+<div class="th">${Object.keys(TH).filter(c).map(t => `<button data-p="${t}">${TH[t][0]}<small>${TH[t][1]}<br>${sv(t)} из ${c(t)}</small></button>`).join('')}</div>`;
+  $('#mix').onclick = () => train(null); if ($('#er')) $('#er').onclick = () => fix(0); app.onclick = e => { const b = e.target.closest('[data-p]'); if (b) train(b.dataset.p); };
+}
+function train(t, row = 0) {
+  app.onclick = null; const all = pool(t).filter(p => t || p.t !== 'm3'), rank = p => (S.seen[p.id] || 0) * 10 + p.d * (S.solved < 30 ? 2 : 1) + Math.random() * 3, p = all.sort((a, b) => rank(a) - rank(b))[0];
+  table(row ? `Подряд без ошибок: ${row}` : t ? TH[t][0] : 'Задачи', async () => puz());
+  exercise(task(p), { hints: true, skip: () => train(t, row), done: (ok, e) => { solvedOne(p, !e); btns([['Следующая', () => train(t, e ? 0 : row + 1), 'hot']]); } });
+}
+function fix(i) {
+  app.onclick = null; const e = S.errs[i]; if (!e) return puz(); table('Работа над ошибками', async () => puz());
+  exercise({ f: e.f, s: e.b, ok: e.ok, t: `В партии ты сыграл <b>${sanOf(clean(e.f), e.u)}</b>. Найди ход лучше.`, quiet: 1 }, { hints: true, skip: () => fix((i + 1) % S.errs.length), done: () => { S.errs.splice(i, 1); tick('p'); btns([[S.errs.length ? 'Следующая' : 'Готово', () => S.errs.length ? fix(i % S.errs.length) : puz(), 'hot']]); } });
+}
+
+// ---------- Партии ----------
+const BOTS = [null, ['Ёжик', 'P', 'часто зевает'], ['Лисёнок', 'N', 'любит ловушки'], ['Волчонок', 'B', 'думает на ход вперёд'], ['Рысь', 'R', 'не прощает зевков'], ['Медведь', 'Q', 'считает далеко'], ['Дракон', 'K', 'самый сильный']];
+function play() {
+  setTab('play'); const seg = (k, v, l) => `<button data-k="${k}" data-v="${v}" aria-pressed="${String(S[k]) === String(v)}">${l}</button>`, L = S.last;
+  app.innerHTML = `<section class="hero"><div><h1>Партия</h1><p>Побед: ${Object.values(S.wins).reduce((a, b) => a + b, 0)}. Обыграй соперника два раза и бери следующего.</p>${L ? '<button class="b hot" id="cont">Продолжить партию</button>' : ''}</div>${elephant()}</section>
+<div class="card"><h2>С кем играем?</h2><div class="lv">${BOTS.slice(1).map((b, i) => `<button data-k="lv" data-v="${i + 1}" aria-pressed="${S.lv === i + 1}">${pic(b[1], 'b')}${b[0]}<small class="note">${b[2]}</small></button>`).join('')}</div>
+Твой цвет<div class="seg">${seg('side', 1, 'Белые')}${seg('side', -1, 'Чёрные')}${seg('side', 0, 'Как выпадет')}</div>Тренер рядом<div class="seg">${seg('coach', true, 'Останавливает при ошибке')}${seg('coach', false, 'Молчит до конца')}</div><button class="b hot full" id="st">Играть</button></div>
+<div class="card"><h2>Вдвоём на одном экране</h2><p>Для игры с папой или другом рядом.</p><button class="b full" id="two">Играть вдвоём</button></div>`;
+  app.onclick = e => { const b = e.target.closest('[data-k]'); if (b) { const v = b.dataset.v; S[b.dataset.k] = v === 'true' ? true : v === 'false' ? false : +v; save(); const y = scrollY; play(); scrollTo(0, y); } };
+  $('#st').onclick = () => start({ mode: 'bot', lv: S.lv, me: S.side || rnd([1, -1]), coach: S.coach, mv: [] }); $('#two').onclick = () => start({ mode: 'hot', me: 1, mv: [] }); if (L) $('#cont').onclick = () => start(L);
+}
+let G = null;
+function eaten(g) { const n = {}; for (let q = 0; q < 128; q++) if (!(q & 0x88) && g.b[q]) n[g.b[q]] = (n[g.b[q]] || 0) + 1; const full = [0, 8, 2, 2, 2, 1]; const f = s => { let h = '', v = 0; for (let p = 1; p < 6; p++) { const k = Math.max(0, full[p] - (n[-s * p] || 0)); h += pic('PNBRQ'[p - 1], s > 0 ? 'b' : 'w').repeat(k); v += VALS[p] * ((n[s * p] || 0) - (n[-s * p] || 0)); } return [h, v]; }; return { 1: f(1), '-1': f(-1) }; }
+function bars() {
+  if (!$('#ptop') || !G) return; const e = eaten(G.g), o = G.flip ? -bd.side : bd.side, nm = s => G.mode === 'hot' ? (s > 0 ? 'Белые' : 'Чёрные') : s === G.me ? (G.mode === 'net' ? nick(G.names[s]) + ' (ты)' : 'Ты') : G.mode === 'net' ? nick(G.names[s]) : BOTS[G.lv][0];
+  const row = s => `<div class="pl ${G.g.t === s && !G.over ? 'on' : ''}"><span>${nm(s)}${G.mode === 'net' && G.away === s ? ', отошёл' : ''}</span><span class="eat" style="flex:none">${e[s][0]}</span>${e[s][1] > 0 ? '+' + e[s][1] : ''}${G.clk ? `<time>${clock(s)}</time>` : ''}</div>`; $('#ptop').innerHTML = row(-bd.side); $('#pbot').innerHTML = row(bd.side);
+  $('#more').innerHTML = `<div class="hist">${G.sans.map((x, i) => (i % 2 ? '' : `${i / 2 + 1}. `) + x).join(' ')}</div>`;
+}
+function start(o) {
+  app.onclick = null; G = { mode: o.mode, lv: o.lv, me: o.me, coach: !!o.coach, mv: [], sans: [], g: clean(START), log: [], code: o.code, names: o.names, keep: 0 };
+  table(o.mode === 'bot' ? `Партия: ${BOTS[o.lv][0]}` : o.mode === 'net' ? 'Онлайн-партия' : 'Вдвоём', o.mode === 'net' ? leaveNet : async () => play());
+  bd = new Board($('#board'), { side: o.me, onMove: mine }); (o.mv || []).forEach(u => { const p = G.g.play(u); if (p) { G.mv.push(p.uci); G.sans.push(p.san); } }); bd.set(G.g, G.mv[G.mv.length - 1]); bars();
+  if (o.mode === 'hot') { $('#coach').style.display = 'none'; hotBtns(); return turn(); }
+  if (o.mode === 'net') { say('Удачи! Помни четыре вопроса перед ходом.'); netBtns(); return turn(); }
+  say(o.mv.length ? 'Продолжаем! Чей ход, помнишь?' : G.coach ? 'Играй спокойно. Если соберёшься зевнуть, я остановлю.' : 'Играй сам. После партии разберём ошибки вместе.'); turn();
+}
+const hotBtns = () => btns([['Вернуть ход', () => { back1(1); }], ['Перевернуть', () => { bd.side *= -1; bd.fresh = true; bd.els = {}; bd.draw(); bars(); }], ['Новая', async () => { if (await sure('Начать новую партию?', 'Начать')) start({ mode: 'hot', me: 1, mv: [] }); }]]);
+function back1(n) { while (n-- && G.mv.length) { G.g.undo(); G.mv.pop(); G.sans.pop(); } G.log = G.log.filter(x => x.n < G.mv.length); G.over = null; bd.arrows = []; bd.marks = []; bd.set(G.g, G.mv[G.mv.length - 1]); bars(); keepGame(); turn(); }
+const keepGame = () => { if (G.mode === 'bot') { S.last = G.over || !G.mv.length ? null : { mode: 'bot', lv: G.lv, me: G.me, coach: G.coach, mv: G.mv }; save(); } };
+function gBtns() {
+  if (G.mode !== 'bot') return; const m = [['Помоги!', help]]; if (G.coach) m.push(['Подсказка', gHint]); m.push(['Вернуть ход', () => { if (G.g.t === G.me && G.mv.length > 1) back1(2); }], ['Сдаться', async () => { if (await sure('Точно сдаёшься? Всегда можно побороться!', 'Сдаюсь', 'Играю дальше')) finish({ r: 'resign', w: -G.me }); }]); btns(m);
+}
+async function turn() {
+  const r = run, n = G.mv.length, ov = G.over || G.g.over(); if (ov) return finish(ov); bars();
+  if (G.mode === 'hot') { bd.can = G.g.t; return; }
+  if (G.g.t === G.me) { bd.can = G.me; bd.draw(); G.tip = 0; G.pre = null; if (G.mode === 'bot') { gBtns(); if (G.coach) G.pre = an(START, G.mv.slice(), 500); } return; }
+  bd.can = null; if (G.mode !== 'bot') return; const t0 = Date.now(), a = await ask({ op: 'bot', f: START, mv: G.mv, lv: G.lv }); await wait(Math.max(0, 500 - (Date.now() - t0))); if (r !== run || n !== G.mv.length || G.over) return; apply(a.u || Chess.uci(G.g.legal()[0])); if (G.g.check() && !G.g.over()) say('Шах! Побить, закрыться или уйти. Что выберешь?'); turn();
+}
+function apply(u) { const p = G.g.play(u); if (!p) return null; bd.arrows = []; bd.marks = []; bd.go(p.uci); G.mv.push(p.uci); G.sans.push(p.san); bars(); keepGame(); return p; }
+async function mine(u) {
+  if (G.over) return; const r = run, f0 = G.g.fen(), m0 = G.mv.slice(), pre = G.pre; bd.can = null; const p = apply(u); if (!p) return; if (G.mode === 'net') { sendMove(p.uci); return turn(); } if (G.mode === 'hot') return turn();
+  if (!G.coach || G.g.over()) return turn(); btns([]);
+  const j = await judge(START, m0, p.uci, pre); if (r !== run || G.mv.length !== m0.length + 1) return; G.log.push({ n: m0.length, f: f0, u: p.uci, loss: j.loss, b: j.best });
+  if (j.loss > .15) {
+    snd('bad'); const t = j.s1 > 29000 && j.s2 < 29000 && j.s2 > 150 ? 'Подожди! Здесь у тебя был мат. Поищешь?' : `Подожди! ${j.reply && !/станет труднее/.test(danger(G.g.fen(), j.reply)) ? danger(G.g.fen(), j.reply) : 'Тут был ход намного сильнее. ' + idea(f0, j.best)} Вернёшь ход?`; say(t, 'bad'); if (j.reply && !/мат\. Поищ/.test(t)) { bd.arrows = ['!' + j.reply]; bd.draw(); }
+    return btns([['Вернуть ход', () => { G.keep++; back1(1); say(idea(f0, j.best)); }, 'hot'], ['Оставить так', () => { say('Хорошо, посмотрим, что выйдет.'); turn(); }]]);
+  }
+  say(praise(f0, p, j)); turn();
+}
+function praise(f0, p, j) {
+  const g = clean(f0), m = Chess.motif(g, p.uci), a = Math.abs(g.b[Chess.sq(p.uci.slice(0, 2))]), n = G.mv.length;
+  if (j.loss > .07) return `Можно. Но сильнее было <b>${sanOf(g, j.best)}</b>.`;
+  if (m.k === 'fork') return 'Вилка! Отличный удар.'; if (m.k === 'win' && m.cap > 1) return `Забрал ${ACC[m.cap]}. Молодец!`; if (/^0-0/.test(p.san)) return 'Король спрятан. Правильно!';
+  if (n < 12 && a === 5) return 'Ферзь вышел рано. Следи, чтобы на него не напали.'; if (n < 16 && (a === 2 || a === 3)) return 'Хорошо, ещё одна фигура в игре.'; if (n < 6 && a === 1) return 'Берёшь центр. Теперь выводи коней и слонов.';
+  if (j.loss < .01) return rnd(['Лучший ход!', 'Точно так сыграл бы и я.', 'Сильно!']); return rnd(['Хорошо.', 'Нормальный ход. Что задумал соперник?', 'Не забудь: шахи, взятия, угрозы.']);
+}
+async function gHint() {
+  if (G.g.t !== G.me || G.over) return; const r = run, n = G.mv.length; G.tip++; const a = await (G.pre || an(START, G.mv, 600)); if (r !== run || n !== G.mv.length) return; const u = a[0].uci;
+  if (G.tip === 1) say(idea(G.g.fen(), u)); else if (G.tip === 2) { bd.marks = [u.slice(0, 2)]; bd.draw(); say(`Посмотри на ${ACC[Math.abs(G.g.b[Chess.sq(u.slice(0, 2))])]}. Куда лучше пойти?`); } else { bd.arrows = [u]; bd.draw(); say(`Вот хороший ход: <b>${sanOf(G.g, u)}</b>.`); }
+}
+async function help() { // «как выйти из положения»
+  if (G.g.t !== G.me || G.over) return; const r = run, n = G.mv.length, g = G.g; bd.marks = []; bd.arrows = [];
+  if (g.check()) {
+    const k = g.k[g.t], L = g.legal(), run1 = L.filter(m => (m & 127) === k && !g.b[m >> 7 & 127]), atk = L.filter(m => g.b[m >> 7 & 127]), blk = L.filter(m => (m & 127) !== k && !g.b[m >> 7 & 127]), s = [];
+    if (atk.length) s.push(`побить (${list([...new Set(atk.map(m => sanOf(g, Chess.uci(m))))].slice(0, 3))})`); if (blk.length) s.push(`закрыться (${list(blk.slice(0, 3).map(m => sanOf(g, Chess.uci(m))))})`); if (run1.length) s.push(`уйти королём (${list(run1.slice(0, 3).map(m => sanOf(g, Chess.uci(m))))})`);
+    bd.draw(); return say(`Тебе шах. Здесь можно: ${s.join('; ')}. Выбери ход, после которого ничего не потеряешь.`);
+  }
+  say('Смотрю, что задумал соперник…'); const h = Chess.hanging(g, G.me), t = await ask({ op: 'th', f: START, mv: G.mv }); if (r !== run || n !== G.mv.length) return; let o = '';
+  if (t.u && t.m && (t.m.k === 'mate' || (t.s - t.base > 120 && !['', 'check'].includes(t.m.k)))) { bd.arrows = ['!' + t.u]; const v = h.find(x => x.by === t.u); const G2 = clean(g.fen()); G2.nul(); const f = clean(G2.fen()); o = danger(f.fen(), t.u).replace('Соперник ответит', 'Соперник грозит').replace('Соперник сыграет', 'Соперник хочет сыграть').replace('Соперник заберёт', 'Соперник хочет забрать').replace('он нападёт', 'он нападает').replace(' и свяжет', ' и связать').replace(' и откроет', ' и открыть').replace('Соперник проведёт', 'Соперник хочет провести'); o += t.m.k === 'mate' ? ' Защити это поле, закрой линию, уйди королём или дай шах первым.' : ' Что делать: уйти, защитить, закрыться, побить нападающего или напасть в ответ.'; }
+  else if (h.length) { bd.marks = h.map(x => '!' + x.sq); o = `Под боем стоит ${NOM[h[0].p]} на ${h[0].sq}. Уведи, защити или забери того, кто нападает.`; }
+  const at = Chess.hanging(g, -G.me); if (at.length) { bd.marks = bd.marks.concat(at.slice(0, 2).map(x => x.sq)); o += `${o ? ' А ещё у' : 'Опасности нет. У'} соперника плохо защищён${at[0].p === 1 || at[0].p === 4 ? 'а' : ''} ${NOM[at[0].p]} на ${at[0].sq}!`; }
+  if (!o) o = 'Прямых угроз нет. Найди свою самую ленивую фигуру и поставь её лучше. Если король ещё в центре, спрячь его.'; bd.draw(); say(o);
+}
+function finish(ov) {
+  if (G.shown) return; G.shown = true; G.over = ov; bd.can = null; bars(); if (G.mode === 'bot') { S.last = null; save(); }
+  const why = { mate: 'Мат!', stale: 'Пат, ничья.', rep: 'Позиция повторилась три раза, ничья.', fifty: '50 ходов без взятий, ничья.', weak: 'Для мата не хватает фигур, ничья.', resign: 'Сдача.', time: 'Время вышло.', agree: 'Ничья по согласию.', left: 'Соперник ушёл.' }[ov.r];
+  if (G.mode === 'hot') { snd('win'); $('#coach').style.display = ''; say(`<b>${why}</b> ${ov.w ? (ov.w > 0 ? 'Белые победили.' : 'Чёрные победили.') : ''}`, 'good'); return btns([['Новая партия', () => start({ mode: 'hot', me: 1, mv: [] }), 'hot']]); }
+  const win = ov.w === G.me; tick('g'); if (win) { if (G.mode === 'bot') { S.wins[G.lv] = (S.wins[G.lv] || 0) + 1; save(); } snd('win'); } else snd(ov.w ? 'bad' : 'good');
+  say(`<b>${why} ${win ? 'Ты победил!' : ov.w ? 'В этот раз сильнее соперник.' : ''}</b> ${win ? (G.mode === 'bot' && G.lv < 6 && S.wins[G.lv] > 1 ? `Попробуй теперь: ${BOTS[G.lv + 1][0]}.` : 'Так держать!') : ov.w ? 'Каждая ошибка чему-то учит. Давай разберём.' : 'Хорошая борьба.'}`, win ? 'good' : '');
+  endBtns();
+}
+function endBtns() { const b = [['Разбор партии', review, 'hot']]; if (G.mode === 'bot') b.push(['Ещё партию', () => start({ mode: 'bot', lv: G.lv, me: -G.me, coach: G.coach, mv: [] })]); else if (G.mode === 'net') b.push(['Реванш', () => act({ type: 'rematch' }).then(() => say('Ждём, согласится ли соперник на реванш.'))]); b.push(['Выйти', () => backTo()]); btns(b); }
+async function review() {
+  const me = G.me, mv = G.mv.slice(), mode = G.mode; const r0 = run; const my = []; const g = clean(START); mv.forEach((u, i) => { if (g.t === me) my.push([i, g.fen(), u]); g.play(u); });
+  btns([]); const out = []; for (let k = 0; k < my.length; k++) { say(`Смотрю твою партию: ход ${k + 1} из ${my.length}…`); const [i, f, u] = my[k]; if (S.voice) try { speechSynthesis.cancel(); } catch (e) { } const old = G.log.find(x => x.n === i && x.u === u); const j = old || await judge(START, mv.slice(0, i), u, an(START, mv.slice(0, i), 220)); if (r0 !== run) return; out.push({ i, f, u, loss: j.loss, b: j.best || j.b }); }
+  const good = out.filter(x => x.loss < .05).length, bad = out.filter(x => x.loss > .1).sort((a, b) => b.loss - a.loss).slice(0, 5).sort((a, b) => a.i - b.i);
+  bad.forEach(x => { const f = x.f; if (!S.errs.some(e => e.f === f)) S.errs.unshift({ f, u: x.u, b: x.b }); }); S.errs = S.errs.slice(0, 40); save();
+  const show = k => { if (k >= bad.length) { say('Разбор окончен. Эти позиции ждут тебя в «Задачах», в работе над ошибками. Исправишь их и больше так не попадёшься!', 'good'); return btns([['К задачам', puz, 'hot'], ['Выйти', () => backTo()]]); }
+    const x = bad[k], c = clean(x.f); $('#ptop').innerHTML = $('#pbot').innerHTML = $('#more').innerHTML = ''; bd.set(c); bd.can = null; bd.arrows = ['!' + x.u, x.b]; bd.draw(); say(`<b>Ход ${(x.i >> 1) + 1}.</b> Ты сыграл ${sanOf(c, x.u)} (красная стрелка). Лучше было <b>${sanOf(c, x.b)}</b>. ${why(x.f, x.b).replace('Это был лучший ход в позиции.', idea(x.f, x.b))}`); btns([['Дальше', () => show(k + 1), 'hot']]); };
+  say(`<b>Точных ходов: ${good} из ${out.length}.</b> ${bad.length ? `Нашёл важных ошибок: ${bad.length}. Посмотрим?` : 'Серьёзных ошибок нет. Отличная партия!'}`, bad.length ? '' : 'good'); btns([...(bad.length ? [['Показать', () => show(0), 'hot']] : []), ['Выйти', () => backTo()]]);
+}
+
+// ---------- Онлайн (работает на своём сайте, без Claude) ----------
+const NA = ['Быстрый', 'Хитрый', 'Смелый', 'Мудрый', 'Весёлый', 'Железный', 'Тихий', 'Грозный', 'Ловкий', 'Звёздный'], NB = ['Тигр', 'Дельфин', 'Сокол', 'Барс', 'Ёж', 'Кит', 'Волк', 'Пингвин', 'Лев', 'Ворон'];
+const nick = n => n ? `${NA[n[0]] || NA[0]} ${NB[n[1]] || NB[0]}` : 'Соперник';
+if (!S.nick) { S.nick = [Math.random() * 10 | 0, Math.random() * 10 | 0]; save(); }
+let N = null, srv = null, netTimer; // N: {code, token, v}
+const api = async (p, b) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 70000); try { const r = await fetch('/api/' + p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b || {}), signal: c.signal }); const j = await r.json(); j.status = r.status; return j; } finally { clearTimeout(t); } };
+const own = /^https?:$/.test(location.protocol) && !/claude/i.test(location.hostname);
+async function ping() { if (!own) return srv = false; try { const j = await api('ping'); srv = !!j.ok; } catch (e) { srv = false; } return srv; }
+function stopNet() { if (N) N.stop = true; N = null; clearInterval(netTimer); }
+async function net() {
+  setTab('net'); app.onclick = null; const r = run;
+  const head = t => `<section class="hero"><div><h1>Онлайн</h1><p>${t}</p></div>${elephant()}</section>`;
+  if (!own) { app.innerHTML = head('Игра с друзьями через интернет работает на отдельном сайте этой школы, без Claude.') + `<div class="card"><h2>Как включить</h2><p>Папа один раз ставит сайт на бесплатный сервер (файлы и шаги есть в чате). После этого на сайте в этом разделе появятся игра по коду с другом и поиск соперника.</p><button class="b full" id="two">А пока: вдвоём на одном экране</button></div>`; $('#two').onclick = () => start({ mode: 'hot', me: 1, mv: [] }); return; }
+  if (!srv) { app.innerHTML = head('Сервер просыпается. Первый раз это занимает до минуты.'); if (!await ping()) { if (r !== run) return; app.innerHTML = head('Нет связи с сервером. Уроки, задачи и игра с компьютером работают и без интернета.') + '<button class="b hot" id="re">Попробовать ещё раз</button>'; $('#re').onclick = net; return; } if (r !== run) return; }
+  const code = (location.hash.match(/^#([A-Z0-9]{4})$/) || [])[1] || ''; S.min = S.min ?? 10;
+  app.innerHTML = head('Переписки здесь нет, только готовые фразы, и имена придуманные. Так безопаснее.') + `<div class="card"><h2>Твоё имя: ${nick(S.nick)}</h2><button class="b" id="nk">Другое имя</button></div>
+<div class="card"><h2>Играть с другом</h2>Время на партию каждому<div class="seg">${[[0, 'Без часов'], [5, '5 минут'], [10, '10 минут'], [30, '30 минут']].map(x => `<button data-m="${x[0]}" aria-pressed="${S.min === x[0]}">${x[1]}</button>`).join('')}</div><button class="b hot full" id="mk">Создать партию и получить код</button></div>
+<div class="card"><h2>Есть код от друга?</h2><p><input id="cd" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="КОД" aria-label="Код партии" value="${code}"></p><button class="b full" id="jn">Войти в партию</button></div>
+<div class="card"><h2>Найти соперника</h2><p>Соперником станет любой, кто сейчас тоже ищет игру на этом сайте. По 10 минут.</p><button class="b full" id="fd">Искать</button></div>`;
+  app.onclick = e => { const b = e.target.closest('[data-m]'); if (b) { S.min = +b.dataset.m; save(); app.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === b)); } };
+  $('#nk').onclick = () => { S.nick = [Math.random() * 10 | 0, Math.random() * 10 | 0]; save(); net(); }; $('#mk').onclick = () => enter('new', { min: S.min }); $('#fd').onclick = () => enter('find', {});
+  $('#jn').onclick = () => { const c = $('#cd').value.trim().toUpperCase(); if (c.length === 4) enter('join', { code: c }); else $('#cd').focus(); };
+}
+async function enter(p, b) {
+  const r = run; app.querySelectorAll('button').forEach(x => x.disabled = true); let j; try { j = await api(p, Object.assign({ nick: S.nick }, b)); } catch (e) { j = { err: 'Нет связи с сервером. Попробуй ещё раз.' }; } if (r !== run) return;
+  if (j.err) { await modal(`<h2>Не получилось</h2><p>${{ nocode: 'Партии с таким кодом нет. Проверь буквы.', full: 'В этой партии уже двое.' }[j.err] || 'Нет связи с сервером. Попробуй ещё раз.'}</p><button class="b hot" data-v="1">Понятно</button>`); return net(); }
+  try { history.replaceState(null, '', location.pathname); } catch (e) { } sit(j, p === 'find');
+}
+function sit(j, find) {
+  try { sessionStorage.setItem('seat', JSON.stringify({ code: j.code, token: j.token })); } catch (e) { }
+  setTab('net'); stopNet(); N = { code: j.code, token: j.token, v: -1 }; const me = N, link = location.origin + '/#' + j.code;
+  app.innerHTML = `<section class="hero"><div><h1>${find ? 'Ищем соперника' : 'Ждём друга'}</h1><p>${find ? 'Как только кто-то ещё нажмёт «Искать», партия начнётся.' : 'Скажи другу код или отправь ссылку. Партия начнётся сама.'}</p></div>${elephant()}</section>${find ? '' : `<div class="card"><div class="code">${j.code}</div><button class="b hot full" id="sh">Отправить ссылку</button></div>`}<button class="b" id="cn">Отменить</button>`;
+  if ($('#sh')) $('#sh').onclick = async () => { try { if (navigator.share) await navigator.share({ title: 'Партия в шахматы', url: link }); else { await navigator.clipboard.writeText(link); $('#sh').textContent = 'Ссылка скопирована'; } } catch (e) { if (e.name !== 'AbortError') $('#sh').textContent = link; } };
+  $('#cn').onclick = () => { api('act', { code: me.code, token: me.token, type: 'leave' }).catch(() => { }); try { sessionStorage.removeItem('seat'); } catch (e) { } net(); }; poll(me);
+}
+async function poll(me) {
+  let bad = 0; while (!me.stop) { let j; try { j = await api('state', { code: me.code, token: me.token, v: me.v }); bad = 0; } catch (e) { bad++; if (bad === 2 && G && G.mode === 'net') say('Связь пропала. Пробую соединиться снова…', 'bad'); await wait(1500 * Math.min(bad, 4)); continue; }
+    if (me.stop) return; if (j.err) { try { sessionStorage.removeItem('seat'); } catch (e) { } if (!(G && G.mode === 'net' && G.over)) { await modal('<h2>Партия закрыта</h2><p>Сервер перезапустился или партия давно закончилась.</p><button class="b hot" data-v="1">Понятно</button>'); net(); } return; } me.v = j.v; try { sync(me, j); } catch (e) { console.error(e); } }
+}
+function sync(me, j) {
+  if (!j.names[1] || !j.names[-1]) return; // ещё ждём
+  if (!me.game || me.game !== j.game) { me.game = j.game; const keep = N; N = null; start({ mode: 'net', me: j.me, mv: j.mv, code: j.code, names: j.names }); N = keep; N.stop = false; clearInterval(netTimer); netTimer = setInterval(() => { if (G && G.clk && !G.over) { const t = document.querySelectorAll('.pl.on time')[0]; if (t) t.textContent = clock(G.g.t); if (left(G.g.t) <= 0 && !G.flag) { G.flag = 1; act({ type: 'flag' }); } } }, 250); }
+  G.names = j.names; G.clk = j.clk; G.t0 = Date.now(); G.flag = 0; G.away = j.away ? -G.me : 0;
+  const same = G.mv.every((u, i) => u === j.mv[i]); if (!same && j.mv.length >= G.mv.length) { G.mv = []; G.sans = []; G.g = clean(START); j.mv.forEach(u => { const p = G.g.play(u); G.mv.push(p.uci); G.sans.push(p.san); }); bd.set(G.g, G.mv[G.mv.length - 1]); } else for (let i = G.mv.length; i < j.mv.length; i++) apply(j.mv[i]);
+  if (j.said && j.said.n !== me.said) { me.said = j.said.n; if (j.said.by !== G.me) say(`${nick(j.names[-G.me])}: «${PH[j.said.i]}»`); }
+  if (j.over) { G.over = j.over; finish(j.over); if (j.re && j.re !== G.me) { say('Соперник зовёт на реванш!', 'good'); btns([['Играть реванш', () => act({ type: 'rematch' }), 'hot'], ['Выйти', () => backTo()]]); } return; }
+  if (j.draw && j.draw !== G.me) { say('Соперник предлагает ничью.'); btns([['Согласен', () => act({ type: 'draw' }), 'hot'], ['Играем дальше', () => { act({ type: 'nodraw' }); netBtns(); }]]); } else netBtns();
+  turn();
+}
+const PH = ['Привет!', 'Удачи!', 'Хороший ход!', 'Ого!', 'Спасибо за игру!', 'Подумаю…'];
+const left = s => G.clk ? G.clk[s] - (G.g.t === s && G.mv.length > 1 && !G.over ? Date.now() - G.t0 : 0) : 0;
+const clock = s => { const t = Math.max(0, Math.ceil(left(s) / 1000)); return (t / 60 | 0) + ':' + String(t % 60).padStart(2, '0'); };
+const act = b => N ? api('act', Object.assign({ code: N.code, token: N.token }, b)).catch(() => ({ err: 'net' })) : Promise.resolve({});
+async function sendMove(u) { const me = N, n = G.mv.length - 1; for (let k = 0; k < 6; k++) { const j = await api('act', { code: me.code, token: me.token, type: 'move', u, n }).catch(() => null); if (j) return; if (me.stop) return; await wait(1000 * (k + 1)); } }
+function netBtns() { const b = [['Фраза', async () => { const v = await modal(`<h2>Сказать сопернику</h2><div class="btns">${PH.map((p, i) => `<button class="b" data-v="${i + 1}">${p}</button>`).join('')}</div>`); if (v) act({ type: 'say', i: v - 1 }); }], ['Ничья?', async () => { if (await sure('Предложить ничью?', 'Предложить')) act({ type: 'draw' }); }], ['Сдаться', async () => { if (await sure('Точно сдаёшься?', 'Сдаюсь')) act({ type: 'resign' }); }]]; if (G.away) b.unshift(['Соперник ушёл: забрать победу', () => act({ type: 'claim' }), 'hot']); btns(b); }
+async function leaveNet() { if (!G.over && !await sure('Выйти? Партия засчитается как поражение.', 'Выйти')) return; const me = N; if (me) api('act', { code: me.code, token: me.token, type: 'leave' }).catch(() => { }); try { sessionStorage.removeItem('seat'); } catch (e) { } net(); }
+
+// ---------- Запуск ----------
+home();
+if (own) {
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => { });
+  if (/^#[A-Z0-9]{4}$/.test(location.hash)) net(); else { let s; try { s = JSON.parse(sessionStorage.getItem('seat')); } catch (e) { } ping().then(async ok => { if (ok && s && run < 3) { const j = await api('state', { code: s.code, token: s.token, v: -1 }).catch(() => ({ err: 1 })); if (!j.err && !j.over && run < 3) sit(s, false); } }); }
+}
+}
+</script>
+</body>
+</html>
